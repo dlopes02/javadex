@@ -85,6 +85,7 @@ function closeSidebar() {
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("sidebarBackdrop").classList.remove("open");
   document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("menu-open");
 }
 
 function toggleSidebar() {
@@ -92,6 +93,7 @@ function toggleSidebar() {
   const isOpen = sidebar.classList.toggle("open");
   document.getElementById("sidebarBackdrop").classList.toggle("open", isOpen);
   document.getElementById("menuBtn").setAttribute("aria-expanded", String(isOpen));
+  document.body.classList.toggle("menu-open", isOpen);
 }
 
 function openModule(mod) {
