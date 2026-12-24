@@ -34,7 +34,9 @@ nome = ""
 `, checks:[
         {re:"nome\\s*=", msg:"Define a variável nome."},
         {re:"print\\s*\\(", msg:"Usa print(...) para mostrar a saudação."}
-      ], hint:"Exemplo: nome = \"Ana\" seguido de print(f\"Olá, {nome}!\")"}
+      ], hint:"Exemplo: nome = \"Ana\" seguido de print(f\"Olá, {nome}!\")", solution:`# Define o nome e imprime uma saudação com f-string
+nome = "Ana"
+print(f"Olá, {nome}! Bem-vinda ao JavaDex.")`}
     ],
     quiz: {
       q: "Como são delimitados os blocos de código em Python?",
@@ -90,7 +92,15 @@ nota2 = 15.0
         {re:"media\\s*=\\s*\\(?\\s*nota1\\s*\\+\\s*nota2", msg:"Calcula media a partir de nota1 e nota2."},
         {re:">=\\s*9\\.5", msg:"Compara a média com 9.5."},
         {re:"print\\s*\\(", msg:"Imprime o resultado com print."}
-      ], hint:"media = (nota1 + nota2) / 2 e depois print(media >= 9.5)"}
+      ], hint:"media = (nota1 + nota2) / 2 e depois print(media >= 9.5)", solution:`nome = "Diogo"
+nota1 = 12.0
+nota2 = 15.0
+
+# Calcula a média real com / e verifica aprovação
+media = (nota1 + nota2) / 2
+aprovado = media >= 9.5
+
+print(f"{nome}: média {media:.2f} | aprovado={aprovado}")`}
     ],
     quiz: {
       q: "Qual é o resultado da expressão 7 // 2 em Python?",
@@ -137,7 +147,14 @@ print(soma)`, checks:[
         {re:"101", msg:"O limite superior em range é exclusivo; usa 101 para incluir 100."},
         {re:"%\\s*2\\s*==\\s*0|,\\s*2\\s*\\)", msg:"Filtra pares com % 2 == 0 ou passo 2 no range."},
         {re:"soma\\s*(\\+=|=)", msg:"Atualiza a variável soma."}
-      ], hint:"for n in range(1, 101): if n % 2 == 0: soma += n"}
+      ], hint:"for n in range(1, 101): if n % 2 == 0: soma += n", solution:`soma = 0
+
+# range(1, 101) percorre de 1 até 100 inclusive
+for n in range(1, 101):
+    if n % 2 == 0:
+        soma += n
+
+print(soma)  # 2550`}
     ],
     quiz: {
       q: "Que números gera range(2, 6)?",
@@ -181,7 +198,13 @@ print(maior(5, 9))`, checks:[
         {re:"def\\s+maior\\s*\\(\\s*a\\s*,\\s*b\\s*\\)", msg:"Define def maior(a, b):."},
         {re:"return", msg:"Devolve o resultado com return."},
         {re:"if|max\\s*\\(", msg:"Compara a e b (com if ou max)."}
-      ], hint:"if a > b: return a else: return b"}
+      ], hint:"if a > b: return a else: return b", solution:`def maior(a, b):
+    # Devolve o maior dos dois valores
+    if a > b:
+        return a
+    return b
+
+print(maior(5, 9))  # 9`}
     ],
     quiz: {
       q: "O que devolve uma função Python que termina sem instrução return?",
@@ -233,7 +256,13 @@ media = sum(notas) / len(notas)`},
         {re:"for\\s+\\w+\\s+in\\s+", msg:"Percorre a lista com for."},
         {re:"if\\s+", msg:"Compara para atualizar o maior."},
         {re:"return\\s+maior", msg:"Devolve maior."}
-      ], hint:"for v in valores: if v > maior: maior = v"}
+      ], hint:"for v in valores: if v > maior: maior = v", solution:`def maior_valor(valores):
+    maior = valores[0]
+    # Percorre os restantes elementos comparando com maior
+    for v in valores[1:]:
+        if v > maior:
+            maior = v
+    return maior`}
     ],
     quiz: {
       q: "O que devolve a expressão [10, 20, 30, 40][1:3]?",
@@ -278,13 +307,77 @@ print(len(unicas))  # 3`},
         {re:"\\.items\\s*\\(\\s*\\)", msg:"Percorre o dicionário com .items()."},
         {re:"for\\s+", msg:"Usa um ciclo for."},
         {re:">=\\s*(10|9\\.5)", msg:"Filtra aprovados por nota."}
-      ], hint:"notas = {\"Ana\": 16, \"Rui\": 8}; for nome, nota in notas.items(): if nota >= 10: print(nome)"}
+      ], hint:"notas = {\"Ana\": 16, \"Rui\": 8}; for nome, nota in notas.items(): if nota >= 10: print(nome)", solution:`notas = {"Ana": 16, "Rui": 8, "Mia": 14}
+
+# Percorre pares (chave, valor) com .items()
+for nome, nota in notas.items():
+    if nota >= 10:
+        print(f"{nome}: {nota}")`}
     ],
     quiz: {
       q: "O que cria a expressão vazia {} em Python?",
       options: ["Um dicionário vazio.", "Um conjunto (set) vazio.", "Uma lista vazia.", "Um tuplo vazio."],
       answer: 0,
       explain: "{} cria sempre um dict vazio; para um conjunto vazio tens de escrever set()."
+    }
+  },
+  {
+    id: "py-matrizes-recursao",
+    module: "Dados",
+    title: "Matrizes (Listas 2D) e Recursividade",
+    level: "médio",
+    minutes: 32,
+    exam: true,
+    summary: "Criar matrizes com comprehension (evitar [[0]*3]*3), percorrer linhas/colunas, caso base e RecursionError.",
+    body: [
+      {type:"text", html:`
+        <p>Em Python, uma <strong>matriz</strong> representa-se como uma lista de listas: <code>m[i][j]</code> acede à linha <code>i</code> e coluna <code>j</code>, com <code>len(m)</code> linhas e <code>len(m[i])</code> colunas.</p>
+        <p>A <strong>recursividade</strong> resolve um problema dividindo-o numa instância mais pequena até atingir o <strong>caso base</strong>. O Python impõe um limite de profundidade da pilha (~1000 chamadas); se a função nunca parar, lança <code>RecursionError</code>.</p>`},
+      {type:"callout", tone:"warn", html:"<strong>Armadilha clássica de Python:</strong> nunca cries uma matriz com <code>m = [[0] * 3] * 3</code>! Isso repete 3 vezes a <em>mesma</em> referência de lista: alterar <code>m[0][0] = 9</code> muda a primeira coluna em todas as linhas! Usa sempre comprehension: <code>[[0] * 3 for _ in range(3)]</code>."},
+      {type:"code", title:"matrizes_recursao.py", code:`# Forma CORRETA de criar matriz 3x3 independente
+matriz = [[0 for _ in range(3)] for _ in range(3)]
+matriz[0][1] = 7
+
+def soma_matriz(m):
+    total = 0
+    for linha in m:
+        for valor in linha:
+            total += valor
+    return total
+
+def fatorial(n):
+    if n <= 1:
+        return 1  # caso base
+    return n * fatorial(n - 1)  # passo recursivo
+
+print(soma_matriz(matriz))  # 7
+print(fatorial(5))          # 120`},
+      {type:"table", rows:[
+        ["[[0] * c for _ in range(l)]", "Cria l linhas independentes com c zeros cada."],
+        ["[[0] * c] * l", "ERRO comum: todas as linhas partilham a mesma lista em memória."],
+        ["len(m) / len(m[0])", "Número de linhas e número de colunas da primeira linha."],
+        ["Caso base", "Condição obrigatória que termina as chamadas recursivas."],
+        ["RecursionError", "Exceção lançada quando a recursão excede o limite de profundidade."]
+      ]},
+      {type:"exercise", id:"ex-py-matriz-rec", prompt:"Cria uma função recursiva soma_ate(n) que devolve 1 + 2 + ... + n (devolve 0 se n <= 0).", starter:`def soma_ate(n):
+    # escreve o caso base e o passo recursivo
+    pass`, checks:[
+        {re:"def\\s+soma_ate\\s*\\(\\s*n\\s*\\)\\s*:", msg:"Mantém a assinatura def soma_ate(n):."},
+        {re:"if\\s+n\\s*<=\\s*0|if\\s+n\\s*<=\\s*1", msg:"Define um caso base (ex.: if n <= 0: return 0)."},
+        {re:"soma_ate\\s*\\(\\s*n\\s*-\\s*1\\s*\\)", msg:"Chama recursivamente soma_ate(n - 1)."},
+        {re:"return", msg:"Devolve o valor com return."}
+      ], hint:"if n <= 0: return 0\nreturn n + soma_ate(n - 1)", solution:`def soma_ate(n):
+    # Caso base para travar a recursão
+    if n <= 0:
+        return 0
+    # Passo recursivo reduzindo n
+    return n + soma_ate(n - 1)`}
+    ],
+    quiz: {
+      q: "O que imprime este código: m = [[0] * 2] * 2; m[0][0] = 5; print(m)?",
+      options: ["[[5, 0], [5, 0]]", "[[5, 0], [0, 0]]", "[[5, 5], [0, 0]]", "Lança IndexError."],
+      answer: 0,
+      explain: "Multiplicar uma lista de listas duplica a referência da mesma linha; alterar m[0][0] altera também m[1][0]."
     }
   },
   {
@@ -328,7 +421,11 @@ except FileNotFoundError:
         {re:"def\\s+validar_idade\\s*\\(\\s*idade\\s*\\)", msg:"Define def validar_idade(idade):."},
         {re:"idade\\s*<\\s*0", msg:"Testa se idade < 0."},
         {re:"raise\\s+ValueError", msg:"Lança ValueError."}
-      ], hint:"if idade < 0: raise ValueError(\"Idade inválida\")"}
+      ], hint:"if idade < 0: raise ValueError(\"Idade inválida\")", solution:`def validar_idade(idade):
+    # Lança ValueError se o valor for negativo
+    if idade < 0:
+        raise ValueError("A idade não pode ser negativa")
+    return idade`}
     ],
     quiz: {
       q: "Qual é a principal vantagem de abrir ficheiros com with open(...) as f:?",
@@ -378,7 +475,14 @@ print(a, "-> aprovado:", a.aprovado())`},
         {re:"self\\._?saldo\\s*=", msg:"Guarda o saldo em self.saldo."},
         {re:"def\\s+depositar\\s*\\(\\s*self\\s*,\\s*valor\\s*\\)", msg:"Cria depositar(self, valor)."},
         {re:"valor\\s*>\\s*0", msg:"Valida se valor > 0."}
-      ], hint:"No __init__: self.saldo = saldo. No depositar: if valor > 0: self.saldo += valor"}
+      ], hint:"No __init__: self.saldo = saldo. No depositar: if valor > 0: self.saldo += valor", solution:`class ContaBancaria:
+    def __init__(self, saldo=0):
+        self.saldo = saldo
+
+    def depositar(self, valor):
+        # Só atualiza o saldo para depósitos positivos
+        if valor > 0:
+            self.saldo += valor`}
     ],
     quiz: {
       q: "Para que serve o parâmetro self nos métodos de uma classe Python?",
@@ -417,13 +521,165 @@ print(pares_quad, por_nota[0], math.sqrt(16))`},
 resultado = []`, checks:[
         {re:"\\[.*for\\s+\\w+\\s+in\\s+nums.*if\\s+.*%\\s*2\\s*==\\s*0.*\\]", msg:"Usa uma list comprehension com for ... in nums e if ... % 2 == 0."},
         {re:"\\*\\s*\\*\\s*2|\\*\\s*\\w+", msg:"Eleva cada número par ao quadrado."}
-      ], hint:"resultado = [n ** 2 for n in nums if n % 2 == 0]"}
+      ], hint:"resultado = [n ** 2 for n in nums if n % 2 == 0]", solution:`nums = [1, 2, 3, 4, 5, 6]
+# Filtra pares e eleva ao quadrado numa só linha
+resultado = [n ** 2 for n in nums if n % 2 == 0]
+print(resultado)  # [4, 16, 36]`}
     ],
     quiz: {
       q: "O que produz [x * 2 for x in range(3)]?",
       options: ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]", "[1, 2, 4]"],
       answer: 0,
       explain: "range(3) gera 0, 1 e 2; multiplicados por 2 dão [0, 2, 4]."
+    }
+  },
+  {
+    id: "py-modulos-dados",
+    module: "Python moderno",
+    title: "Módulos, CSV/JSON e Projetos",
+    level: "médio",
+    minutes: 28,
+    exam: false,
+    summary: "import, if __name__ == '__main__', pathlib.Path, módulos csv e json, e ambientes virtuais (venv/pip).",
+    body: [
+      {type:"text", html:`
+        <p>Quando passas de pequenos scripts para projetos reais em Python, divides o código em vários ficheiros (<strong>módulos</strong>) e trabalhas com dados estruturados como <strong>JSON</strong> e <strong>CSV</strong>.</p>
+        <ul>
+          <li><code>if __name__ == "__main__":</code> garante que o código de teste/execução só corre quando executas o ficheiro diretamente, e não quando outro ficheiro o importa com <code>import</code>.</li>
+          <li><code>pathlib.Path</code> manipula caminhos de ficheiros de forma limpa e compatível entre Windows, macOS e Linux.</li>
+          <li>A biblioteca padrão inclui <code>json</code> (dicionários/listas para ficheiro) e <code>csv</code> (tabelas separadas por vírgula).</li>
+          <li>Usa <code>python -m venv .venv</code> para isolar bibliotecas instaladas com <code>pip install</code> por projeto.</li>
+        </ul>`},
+      {type:"callout", tone:"good", html:"<strong>Boas práticas de projeto:</strong> guarda sempre <code>encoding=\"utf-8\"</code> ao abrir ficheiros de texto/CSV/JSON e usa <code>newline=\"\"</code> no módulo <code>csv</code> para evitar linhas em branco extras no Windows."},
+      {type:"code", title:"dados_json_csv.py", code:`import json
+import csv
+from pathlib import Path
+
+def guardar_json(caminho, dados):
+    Path(caminho).write_text(
+        json.dumps(dados, indent=2, ensure_ascii=False),
+        encoding="utf-8"
+    )
+
+def ler_csv(caminho):
+    with open(caminho, "r", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+if __name__ == "__main__":
+    alunos = [{"nome": "Ana", "nota": 16}, {"nome": "Rui", "nota": 14}]
+    guardar_json("alunos.json", alunos)
+    print("Guardado com sucesso!")`},
+      {type:"table", rows:[
+        ["if __name__ == \"__main__\":", "Ponto de entrada que só corre na execução direta do módulo."],
+        ["pathlib.Path", "Forma moderna de juntar caminhos (Path('dados') / 'notas.csv')."],
+        ["json.load / json.dump", "Lê e escreve objetos Python (dict/list) diretamente em ficheiros JSON."],
+        ["csv.DictReader", "Lê linhas de um CSV já mapeadas pelos nomes das colunas do cabeçalho."],
+        ["venv + pip", "Cria ambientes virtuais isolados e instala pacotes externos sem conflitos."]
+      ]},
+      {type:"exercise", id:"ex-py-modulos", prompt:"Escreve uma função guardar_config(caminho, dados) que abre caminho em modo escrita UTF-8 com with open e grava dados em JSON com json.dump, incluindo o bloco if __name__ == \"__main__\":.", starter:`import json
+
+def guardar_config(caminho, dados):
+    # abre com with open e usa json.dump
+    pass
+
+# adiciona o guarda __name__ == "__main__"`, checks:[
+        {re:"import\\s+json", msg:"Importa o módulo json."},
+        {re:"with\\s+open\\s*\\(", msg:"Usa with open(...) para fechar o ficheiro automaticamente."},
+        {re:"json\\.dump\\s*\\(", msg:"Grava os dados com json.dump(...)."},
+        {re:"if\\s+__name__\\s*==\\s*[\"']__main__[\"']\\s*:", msg:"Inclui o bloco if __name__ == \"__main__\":."}
+      ], hint:"with open(caminho, \"w\", encoding=\"utf-8\") as f: json.dump(dados, f)", solution:`import json
+
+def guardar_config(caminho, dados):
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(dados, f, indent=2, ensure_ascii=False)
+
+if __name__ == "__main__":
+    guardar_config("config.json", {"tema": "dark", "versao": 2})`}
+    ],
+    quiz: {
+      q: "Para que serve o bloco if __name__ == \"__main__\": num ficheiro Python?",
+      options: [
+        "Executa o código apenas quando o ficheiro é corrido diretamente, não quando é importado.",
+        "É obrigatório para o Python conseguir definir funções.",
+        "Acelera a execução de ciclos for.",
+        "Cria automaticamente um ambiente virtual venv."
+      ],
+      answer: 0,
+      explain: "Quando um ficheiro é importado, __name__ vale o nome do módulo; quando corre diretamente, vale \"__main__\"."
+    }
+  },
+  {
+    id: "py-debug-erros",
+    module: "Qualidade",
+    title: "Debug, Erros Comuns e Boas Práticas",
+    level: "médio",
+    minutes: 28,
+    exam: true,
+    summary: "Ler Tracebacks de baixo para cima, erros clássicos, armadilha dos argumentos default mutáveis e testes com assert.",
+    body: [
+      {type:"text", html:`
+        <p>Saber ler um <strong>Traceback</strong> poupa horas de frustração. Em Python, lê sempre <strong>de baixo para cima</strong>: a última linha diz o tipo e a mensagem do erro, e a linha imediatamente acima indica o ficheiro e a linha exata do teu código onde falhou.</p>
+        <ul>
+          <li><code>IndentationError</code>: mistura de tabs/espaços ou bloco mal alinhado.</li>
+          <li><code>IndexError</code> / <code>KeyError</code>: índice fora da lista ou chave ausente no dicionário.</li>
+          <li><code>TypeError</code> / <code>ValueError</code>: tipos incompatíveis (ex.: <code>"5" + 2</code>) ou conversão inválida (<code>int("abc")</code>).</li>
+          <li><strong>Testes rápidos com <code>assert</code>:</strong> confirma casos normais e casos limite (lista vazia, zero, negativos) logo após escreveres a função.</li>
+        </ul>`},
+      {type:"callout", tone:"warn", html:"<strong>Armadilha famosa de Python:</strong> nunca uses uma lista ou dicionário como valor por omissão num parâmetro (<code>def add(x, lista=[]):</code>)! Essa lista é criada <em>uma única vez</em> quando a função é definida e é partilhada entre todas as chamadas. Usa <code>lista=None</code> e inicializa dentro da função."},
+      {type:"code", title:"debug_boas_praticas.py", code:`# CORRETO: usar None em vez de [] como valor default
+def adicionar_item(item, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(item)
+    return lista
+
+def media(notas):
+    if not notas:
+        return 0.0
+    return sum(notas) / len(notas)
+
+# Testes rápidos com assert
+assert adicionar_item(1) == [1]
+assert adicionar_item(2) == [2]  # não acumulou o 1!
+assert media([10, 20]) == 15.0
+assert media([]) == 0.0
+print("Todos os testes passaram!")`},
+      {type:"table", rows:[
+        ["IndentationError", "Indentação desalinhada ou mistura de Tab com espaços."],
+        ["IndexError", "Acesso a posição inexistente numa lista/string (ex.: lista[len(lista)])."],
+        ["KeyError", "Chave não encontrada num dict (evita com d.get(chave, padrao))."],
+        ["TypeError", "Operação entre tipos incompatíveis (ex.: somar str com int)."],
+        ["ValueError", "Tipo certo mas valor inválido (ex.: int(\"ola\"))."],
+        ["assert condicao", "Lança AssertionError se a condição falhar — ótimo para testar funções."]
+      ]},
+      {type:"exercise", id:"ex-py-debug", prompt:"Corrige a função registar(valor, historico=None) para evitar default mutável [] e adiciona dois testes com assert.", starter:`def registar(valor, historico=[]):
+    historico.append(valor)
+    return historico
+
+# corrige o parâmetro default e escreve dois assert`, checks:[
+        {re:"historico\\s*=\\s*None", msg:"Usa historico=None na assinatura da função."},
+        {re:"if\\s+historico\\s+is\\s+None\\s*:", msg:"Cria nova lista com if historico is None: historico = []."},
+        {re:"assert\\s+", msg:"Escreve testes de verificação com assert."}
+      ], hint:"def registar(valor, historico=None):\n    if historico is None:\n        historico = []\n    historico.append(valor)\n    return historico\nassert registar(1) == [1]", solution:`def registar(valor, historico=None):
+    # Cria uma lista nova apenas se não for passada nenhuma
+    if historico is None:
+        historico = []
+    historico.append(valor)
+    return historico
+
+assert registar("A") == ["A"]
+assert registar("B") == ["B"]`}
+    ],
+    quiz: {
+      q: "Por onde deves começar a ler um Traceback de erro em Python?",
+      options: [
+        "Pela última linha (de baixo para cima), onde aparece o tipo de erro e a linha que falhou.",
+        "Pela primeira linha no topo, ignorando o fim.",
+        "Apenas pelos números de memória em hexadecimal.",
+        "O Traceback não indica a linha do erro."
+      ],
+      answer: 0,
+      explain: "Em Python o Traceback termina com o tipo exato da exceção e o ponto mais recente da pilha onde ocorreu."
     }
   },
   {
@@ -465,7 +721,13 @@ print(melhor_aluno(dados))`},
         {re:"for\\s+\\w+\\s+in\\s+notas", msg:"Percorre a lista notas."},
         {re:">=\\s*9\\.5", msg:"Verifica nota >= 9.5."},
         {re:"return", msg:"Devolve o total de aprovados."}
-      ], hint:"for n in notas: if n >= 9.5: total += 1"}
+      ], hint:"for n in notas: if n >= 9.5: total += 1", solution:`def contar_aprovados(notas):
+    total = 0
+    # Percorre todas as notas e conta as aprovações
+    for n in notas:
+        if n >= 9.5:
+            total += 1
+    return total`}
     ],
     quiz: {
       q: "O que acontece se dividires a soma por len(notas) quando notas está vazia?",
@@ -480,12 +742,14 @@ const pythonChecklist = [
   "Sei executar scripts Python e usar indentação consistente (4 espaços).",
   "Domino tipos base, f-strings, // vs / e conversões de input().",
   "Consigo escrever if/elif/else, for com range() e while sem erros de limites.",
-  "Sei definir funções com def, parâmetros por omissão e return.",
+  "Sei definir funções com def, parâmetros por omissão (sem [] mutável) e return.",
   "Domino listas, tuplos, índices negativos e slicing [inicio:fim:passo].",
+  "Sei criar matrizes 2D com comprehension e escrever funções recursivas com caso base.",
   "Sei usar dicionários (.get(), .items()), conjuntos (set) e métodos de str.",
-  "Consigo ler e escrever ficheiros com with open() e tratar exceções.",
+  "Consigo ler e escrever ficheiros com with open(), CSV/JSON e tratar exceções.",
   "Sei criar classes com __init__, self, __str__ e herança.",
-  "Consigo escrever list comprehensions e ordenar com lambda key=.",
+  "Consigo escrever list comprehensions, lambdas e usar if __name__ == '__main__':.",
+  "Sei ler Tracebacks de baixo para cima e validar funções com assert.",
   "Consigo resolver um exercício de exame tratando listas vazias e casos limite."
 ];
 
@@ -497,5 +761,159 @@ const pythonFlashcards = [
   ["O que faz lista[::-1]?", "Devolve uma nova lista com os elementos invertidos."],
   ["Porque usar with open(...) as f:?", "Porque fecha automaticamente o ficheiro ao sair do bloco, mesmo se houver erro."],
   ["Para que serve self numa classe Python?", "Referencia a instância atual do objeto (semelhante a this em Java)."],
-  ["Como evitar KeyError ao ler um dicionário?", "Usando d.get(chave, valor_padrao) em vez de d[chave]."]
+  ["Como evitar KeyError ao ler um dicionário?", "Usando d.get(chave, valor_padrao) em vez de d[chave]."],
+  ["Porque evitar [[0] * 3] * 3 para criar matrizes?", "Porque todas as linhas apontam para a mesma lista; usa [[0] * 3 for _ in range(3)]."],
+  ["O que lança Python se uma recursão não tiver caso base?", "RecursionError (limite máximo de profundidade de recursão excedido)."],
+  ["Porque não usar lista=[] como argumento default numa função?", "Porque a lista é criada uma só vez na definição e partilhada entre chamadas; usa None."],
+  ["Qual a diferença entre TypeError e ValueError?", "TypeError é tipo incompatível ('5' + 2); ValueError é tipo certo mas valor inválido (int('abc'))."],
+  ["Para que serve if __name__ == '__main__':?", "Para executar código apenas quando o script corre diretamente e não quando é importado."],
+  ["Como copiar uma lista sem partilhar a mesma referência?", "Usando a.copy(), a[:] ou list(a) em vez de b = a."],
+  ["O que faz assert numa função de teste?", "Verifica uma condição e lança AssertionError se for falsa."]
+];
+
+const pythonExamBank = [
+  {
+    q: "Qual é o output deste código com listas?",
+    code: `a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)`,
+    options: ["[1, 2, 3, 4]", "[1, 2, 3]", "[4]", "Erro de execução"],
+    answer: 0,
+    explain: "b = a copia apenas a referência para a mesma lista mutável; para copiar usa a.copy() ou a[:].",
+    lessonId: "py-colecoes"
+  },
+  {
+    q: "O que imprime este código com divisão em Python?",
+    code: `print(7 / 2, 7 // 2)`,
+    options: ["3.5 3", "3 3", "3.5 3.5", "3 3.5"],
+    answer: 0,
+    explain: "/ faz sempre divisão real (float: 3.5), enquanto // faz divisão inteira (3).",
+    lessonId: "py-sintaxe"
+  },
+  {
+    q: "Qual é o output deste ciclo com range?",
+    code: `total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)`,
+    options: ["10", "15", "9", "14"],
+    answer: 0,
+    explain: "range(1, 5) gera 1, 2, 3 e 4 (o 5 é exclusivo), cuja soma é 1 + 2 + 3 + 4 = 10.",
+    lessonId: "py-controlo"
+  },
+  {
+    q: "O que imprime se o utilizador escrever 5 no input()?",
+    code: `x = input()  # utilizador escreve 5\nprint(x * 3)`,
+    options: ["555", "15", "Erro TypeError", "5 5 5"],
+    answer: 0,
+    explain: "input() devolve uma str (\"5\"); multiplicar uma string por 3 repete o texto: \"555\".",
+    lessonId: "py-sintaxe"
+  },
+  {
+    q: "Qual é o resultado deste slicing?",
+    code: `s = "JavaDex"\nprint(s[-3:])`,
+    options: ["Dex", "Jav", "aDe", "x"],
+    answer: 0,
+    explain: "O índice -3 começa nos últimos 3 carateres e vai até ao fim, resultando em \"Dex\".",
+    lessonId: "py-colecoes"
+  },
+  {
+    q: "O que imprime este código com sort()?",
+    code: `nums = [3, 1, 2]\nx = nums.sort()\nprint(x)`,
+    options: ["None", "[1, 2, 3]", "[3, 1, 2]", "Erro de tipo"],
+    answer: 0,
+    explain: "list.sort() ordena in-place e devolve None. Para obter uma nova lista ordenada usa sorted(nums).",
+    lessonId: "py-colecoes"
+  },
+  {
+    q: "O que imprime este código com dicionários?",
+    code: `d = {"a": 1}\nprint(d.get("b", 0))`,
+    options: ["0", "None", "Lança KeyError", "1"],
+    answer: 0,
+    explain: "d.get(\"b\", 0) devolve o valor por omissão 0 quando a chave não existe, sem lançar KeyError.",
+    lessonId: "py-dicts-sets"
+  },
+  {
+    q: "Qual é a armadilha neste código com função?",
+    code: `def soma(a, b):\n    print(a + b)\n\nr = soma(2, 3)\nprint(r)`,
+    options: ["Imprime 5 e depois None.", "Imprime 5 duas vezes.", "Lança NameError.", "Não imprime nada."],
+    answer: 0,
+    explain: "A função faz print(5) mas não tem return, pelo que devolve None para a variável r.",
+    lessonId: "py-funcoes"
+  },
+  {
+    q: "O que produz esta list comprehension?",
+    code: `res = [x for x in range(6) if x % 2 == 1]\nprint(res)`,
+    options: ["[1, 3, 5]", "[0, 2, 4]", "[1, 2, 3, 4, 5]", "[1, 3, 5, 7]"],
+    answer: 0,
+    explain: "range(6) gera 0..5; o filtro x % 2 == 1 seleciona apenas os ímpares: [1, 3, 5].",
+    lessonId: "py-modulos-funcional"
+  },
+  {
+    q: "O que acontece ao tentar alterar um elemento de um tuplo?",
+    code: `t = (10, 20, 30)\nt[0] = 99`,
+    options: ["Lança TypeError porque tuplos são imutáveis.", "Altera t para (99, 20, 30).", "Converte t numa lista automaticamente.", "Ignora a atribuição sem erro."],
+    answer: 0,
+    explain: "Tuplos são imutáveis em Python; tentar reatribuir um índice lança TypeError.",
+    lessonId: "py-colecoes"
+  },
+  {
+    q: "Qual é o output deste código com matriz criada incorretamente?",
+    code: `m = [[0] * 2] * 3\nm[0][1] = 9\nprint(m[2][1])`,
+    options: ["9", "0", "Lança IndexError", "None"],
+    answer: 0,
+    explain: "[[0] * 2] * 3 cria 3 referências para a mesma lista interna; mudar m[0][1] altera também m[2][1].",
+    lessonId: "py-matrizes-recursao"
+  },
+  {
+    q: "Qual é o output da função recursiva seguinte?",
+    code: `def contar(n):\n    if n == 0:\n        return 0\n    return 1 + contar(n - 1)\nprint(contar(4))`,
+    options: ["4", "10", "3", "RecursionError"],
+    answer: 0,
+    explain: "Cada chamada soma 1 até n == 0, contando exatamente 4 passos: 1 + 1 + 1 + 1 + 0 = 4.",
+    lessonId: "py-matrizes-recursao"
+  },
+  {
+    q: "O que imprime este código com argumento default mutável?",
+    code: `def f(x, acc=[]):\n    acc.append(x)\n    return acc\nprint(f(1))\nprint(f(2))`,
+    options: ["[1] e depois [1, 2]", "[1] e depois [2]", "[1, 2] duas vezes", "Erro TypeError"],
+    answer: 0,
+    explain: "A lista default [] é criada apenas uma vez na definição da função e partilhada entre chamadas; a 2.ª chamada ainda contém o 1.",
+    lessonId: "py-debug-erros"
+  },
+  {
+    q: "Qual exceção é lançada ao executar int(\"12a\")?",
+    code: `n = int("12a")`,
+    options: ["ValueError", "TypeError", "SyntaxError", "KeyError"],
+    answer: 0,
+    explain: "int() aceita strings (tipo certo), mas \"12a\" não é um número válido, gerando ValueError.",
+    lessonId: "py-debug-erros"
+  },
+  {
+    q: "Qual é o output deste código com set?",
+    code: `s = set([1, 2, 2, 3, 1])\nprint(len(s))`,
+    options: ["3", "5", "2", "Erro de sintaxe"],
+    answer: 0,
+    explain: "set remove automaticamente duplicados, ficando {1, 2, 3} com comprimento 3.",
+    lessonId: "py-dicts-sets"
+  },
+  {
+    q: "O que imprime este código com POO em Python?",
+    code: `class Contador:\n    def __init__(self):\n        self.v = 0\n    def inc(self):\n        self.v += 1\nc = Contador()\nc.inc()\nc.inc()\nprint(c.v)`,
+    options: ["2", "0", "1", "AttributeError"],
+    answer: 0,
+    explain: "c.v inicia a 0 no __init__ e inc() incrementa-o duas vezes, ficando 2.",
+    lessonId: "py-poo"
+  },
+  {
+    q: "O que devolve json.loads('{\"nota\": 18}')[\"nota\"]?",
+    code: `import json\nd = json.loads('{"nota": 18}')\nprint(d["nota"])`,
+    options: ["18", "\"18\"", "KeyError", "None"],
+    answer: 0,
+    explain: "json.loads converte a string JSON num dicionário Python onde d[\"nota\"] é o inteiro 18.",
+    lessonId: "py-modulos-dados"
+  },
+  {
+    q: "O que acontece quando um bloco with open(...) termina com uma exceção lá dentro?",
+    code: `with open("dados.txt", "r") as f:\n    1 / 0`,
+    options: ["O ficheiro é fechado automaticamente e a exceção continua a propagar-se.", "O ficheiro fica aberto até reiniciar o PC.", "O with ignora e silencia o ZeroDivisionError.", "Devolve None sem erro."],
+    answer: 0,
+    explain: "O gestor de contexto with garante sempre o fecho do ficheiro (__exit__), sem esconder a exceção.",
+    lessonId: "py-ficheiros-erros"
+  }
 ];

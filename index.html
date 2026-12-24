@@ -10,6 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
   document.documentElement.dataset.theme = localStorage.getItem("javadex-theme") || "dark";
+  (function () {
+    var saved = localStorage.getItem("javadex-lang") || "java";
+    document.documentElement.dataset.lang = (saved === "java" || saved === "python" || saved === "c") ? saved : "java";
+  })();
 </script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -157,7 +161,7 @@
       <path d="M4 7h16M4 12h16M4 17h16"/>
     </svg>
   </button>
-  <button type="button" class="brand" onclick="showDashboard()">
+  <button type="button" class="brand" id="brandBtn" onclick="goHome()" aria-label="Voltar à página inicial de Java" title="Voltar à página inicial de Java">
     <svg class="brand-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#javadex-emblem"/></svg>
     <span class="brand-text">
       <strong class="brand-name">JavaDex</strong>
@@ -177,13 +181,14 @@
     </button>
   </div>
 
-  <div class="search-wrap">
+  <div class="search-wrap" id="searchWrap">
     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="11" cy="11" r="7"/>
       <path d="m20 20-3.5-3.5"/>
     </svg>
-    <input class="search" id="search" type="search" placeholder="Pesquisar Java: herança, arrays, exceções..." autocomplete="off" aria-label="Pesquisar lições">
+    <input class="search" id="search" type="search" placeholder="Pesquisar Java: herança, arrays, exceções..." autocomplete="off" aria-label="Pesquisar lições, erros comuns e comparador" role="combobox" aria-expanded="false" aria-controls="searchDropdown" aria-autocomplete="list">
     <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Resultados da pesquisa" hidden></div>
   </div>
 
   <div class="top-actions">
@@ -221,19 +226,52 @@
             <h3>Flashcard rápido</h3>
             <span class="card-counter" id="flashCount">1/8</span>
           </div>
+          <div class="flash-toolbar">
+            <label class="flash-toggle">
+              <input type="checkbox" id="flashOnlyUnknown" onchange="toggleFlashFilter(this.checked)">
+              <span>Só por rever</span>
+            </label>
+            <button type="button" class="mini-pill" id="flashShuffleBtn" onclick="shuffleFlash()" title="Baralhar cartões">Baralhar</button>
+          </div>
           <div class="flashcard" id="flashcard" role="button" tabindex="0" onclick="revealFlash()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealFlash();}" aria-label="Cartão de revisão: clique para revelar resposta"></div>
-          <div class="exercise-actions">
-            <button type="button" class="btn primary" onclick="revealFlash()">Ver resposta</button>
-            <button type="button" class="btn ghost" onclick="nextFlash()">Seguinte</button>
+          <div class="flash-actions">
+            <button type="button" class="btn ghost btn-sm" onclick="prevFlash()" aria-label="Cartão anterior">Anterior</button>
+            <button type="button" class="btn primary btn-sm" onclick="revealFlash()">Ver resposta</button>
+            <button type="button" class="btn ghost btn-sm" onclick="nextFlash()" aria-label="Cartão seguinte">Seguinte</button>
+            <button type="button" class="btn ghost btn-sm flash-known-btn" id="flashKnownBtn" onclick="toggleKnownFlash()">Já sei</button>
           </div>
         </section>
         <section class="study-card notes">
           <div class="study-card-head">
             <h3>As minhas notas</h3>
-            <span class="save-indicator" id="notesSaved" aria-live="polite">Guardado</span>
+            <div class="notes-head-actions">
+              <span class="save-indicator" id="notesSaved" aria-live="polite">Guardado</span>
+              <button type="button" class="mini-pill" onclick="exportNotesMarkdown()" title="Descarregar notas em Markdown">Exportar .md</button>
+            </div>
           </div>
           <textarea id="notes" placeholder="Aponta dúvidas, erros que repetes e mini-resumos..."></textarea>
         </section>
+        <details class="study-card pomodoro-card" id="pomodoroCard">
+          <summary class="pomodoro-summary">
+            <span class="pomodoro-summary-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+              <span>Timer Pomodoro</span>
+            </span>
+            <span class="card-counter" id="pomodoroMini">25:00</span>
+          </summary>
+          <div class="pomodoro-body">
+            <div class="pomodoro-modes" role="group" aria-label="Modo Pomodoro">
+              <button type="button" class="filter-pill active" id="pomoModeFocus" onclick="setPomodoroMode('focus')">Foco 25m</button>
+              <button type="button" class="filter-pill" id="pomoModeBreak" onclick="setPomodoroMode('break')">Pausa 5m</button>
+            </div>
+            <div class="pomodoro-clock" id="pomodoroClock" aria-live="off">25:00</div>
+            <div class="pomodoro-status" id="pomodoroStatus" aria-live="polite">Sessão de foco pronta</div>
+            <div class="pomodoro-actions">
+              <button type="button" class="btn primary btn-sm" id="pomoToggleBtn" onclick="togglePomodoro()">Iniciar</button>
+              <button type="button" class="btn ghost btn-sm" onclick="resetPomodoro()">Reiniciar</button>
+            </div>
+          </div>
+        </details>
       </aside>
     </div>
   </main>
@@ -243,6 +281,9 @@
 <script src="js/data/python.js"></script>
 <script src="js/data/c.js"></script>
 <script src="js/data/languages.js"></script>
+<script src="js/data/compare.js"></script>
+<script src="js/data/traces.js"></script>
+<script src="js/data/errors.js"></script>
 <script src="js/highlighter.js"></script>
 <script src="js/app.js"></script>
 </body>

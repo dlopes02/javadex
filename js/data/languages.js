@@ -27,10 +27,11 @@ const languages = {
     lessons: lessons,
     checklist: checklist,
     flashcards: flashcards,
+    examBank: javaExamBank,
     stateKey: "javadex-state",
     flashKey: "javadex-flash",
     notesKey: "javadex-notes",
-    defaultView: lessons[0].id
+    defaultView: "dashboard"
   },
   python: {
     id: "python",
@@ -60,6 +61,7 @@ const languages = {
     lessons: pythonLessons,
     checklist: pythonChecklist,
     flashcards: pythonFlashcards,
+    examBank: pythonExamBank,
     stateKey: "javadex-python-state",
     flashKey: "javadex-python-flash",
     notesKey: "javadex-python-notes",
@@ -93,6 +95,7 @@ const languages = {
     lessons: cLessons,
     checklist: cChecklist,
     flashcards: cFlashcards,
+    examBank: cExamBank,
     stateKey: "javadex-c-state",
     flashKey: "javadex-c-flash",
     notesKey: "javadex-c-notes",

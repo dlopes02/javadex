@@ -5,7 +5,7 @@ function escapeHtml(text) {
     .replaceAll(">", "&gt;");
 }
 
-function highlightCode(code, lang = currentLang) {
+function highlightCode(code, lang = currentLang, activeLine = null) {
   const profiles = {
     java: {
       keywords: new Set([
@@ -18,7 +18,9 @@ function highlightCode(code, lang = currentLang) {
         "int","double","float","long","short","byte","boolean","char",
         "String","StringBuilder","System","Math","List","ArrayList","Set","HashSet",
         "Map","HashMap","Optional","Files","Path","IOException","IllegalArgumentException",
-        "NullPointerException","Comparator","Integer","Double","Boolean","Object","Collectors"
+        "NullPointerException","NumberFormatException","ArrayIndexOutOfBoundsException",
+        "StackOverflowError","ArithmeticException","Comparable","Comparator","Collections",
+        "Objects","Scanner","Locale","Integer","Double","Boolean","Object","Collectors"
       ]),
       tokenRe: /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?[fFdDlL]?\b|\b[A-Za-z_]\w*\b)/g
     },
@@ -31,7 +33,8 @@ function highlightCode(code, lang = currentLang) {
       types: new Set([
         "int","float","str","bool","list","dict","set","tuple","print","len","range","input",
         "open","sum","min","max","sorted","enumerate","zip","map","filter","type","isinstance",
-        "ValueError","TypeError","KeyError","ZeroDivisionError","FileNotFoundError","self"
+        "ValueError","TypeError","KeyError","IndexError","IndentationError","RecursionError",
+        "ZeroDivisionError","FileNotFoundError","UnboundLocalError","Path","json","csv","self"
       ]),
       tokenRe: /(#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g
     },
@@ -44,7 +47,7 @@ function highlightCode(code, lang = currentLang) {
       types: new Set([
         "int","float","double","char","long","short","unsigned","signed","size_t","bool","FILE",
         "printf","scanf","fgets","fprintf","fscanf","fopen","fclose","perror",
-        "malloc","calloc","realloc","free","strlen","strcpy","strncpy","strcmp"
+        "malloc","calloc","realloc","free","strlen","strcpy","strncpy","strcmp","strcat","atoi","strtol"
       ]),
       tokenRe: /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|^\s*#[A-Za-z_]\w*(?:[ \t]*<[^>]+>)?|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b0x[0-9a-fA-F]+\b|\b\d+(?:\.\d+)?[fFuUlL]*\b|\b[A-Za-z_]\w*\b)/gm
     }
@@ -86,9 +89,12 @@ function highlightCode(code, lang = currentLang) {
     html += escapeHtml(code.slice(last));
   }
 
-  return html.split("\n").map((line, idx) =>
-    `<span class="code-line"><span class="ln" aria-hidden="true">${idx + 1}</span><span class="cl">${line}</span></span>`
-  ).join("");
+  return html.split("\n").map((line, idx) => {
+    const lineNum = idx + 1;
+    const isActive = activeLine === lineNum;
+    const marker = isActive ? `<span class="step-arrow" aria-hidden="true">▶</span>` : "";
+    return `<span class="code-line${isActive ? " active-step" : ""}"><span class="ln" aria-hidden="true">${marker}${lineNum}</span><span class="cl">${line}</span></span>`;
+  }).join("");
 }
 
 function highlightJava(code) {
