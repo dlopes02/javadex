@@ -1,319 +1,806 @@
-﻿<!DOCTYPE html>
-<html lang="pt">
+<!DOCTYPE html>
+<html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JavaDex - Aprender Java</title>
+<title>JavaDex — Guia de estudo de Java</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%239B5CFF'/%3E%3Cstop offset='55%25' stop-color='%23B8F2FF'/%3E%3Cstop offset='100%25' stop-color='%2388FFD0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='%23070913'/%3E%3Cpath d='M71 12C66 12 65 15 65 18C65 21 63 22 61 23C63 24 65 25 65 28C65 31 66 34 71 34' fill='none' stroke='%2300E5FF' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M95 20C100 20 101 23 101 26C101 29 103 30 105 31C103 32 101 33 101 36C101 39 100 42 95 42' fill='none' stroke='%23A855F7' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M62 52H98L96 70C95 77 89 81 80 81C71 81 65 77 64 70Z' fill='%23D8EEFF'/%3E%3Cellipse cx='80' cy='52' rx='16' ry='4.5' fill='%2359311B'/%3E%3Cg transform='rotate(-16 48 64)'%3E%3Crect x='25' y='26' width='48' height='72' rx='9' fill='url(%23b)' stroke='%2300E5FF' stroke-width='2.5'/%3E%3Crect x='33' y='34' width='32' height='24' rx='4' fill='%23162742'/%3E%3Cpath d='M45 43L40 46L45 49M51 42L48 50M54 43L59 46L54 49' fill='none' stroke='%23E8FFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 69H42V73H46V77H42V81H38V77H34V73H38Z' fill='%232D3B66'/%3E%3Ccircle cx='56' cy='77' r='4.2' fill='%2300FF85'/%3E%3Ccircle cx='65' cy='72' r='4.2' fill='%23FF3E6C'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f6f7f8;
-  --panel: #ffffff;
-  --panel-2: #fbfbfc;
-  --ink: #17191c;
-  --muted: #667085;
-  --soft: #e5e7eb;
-  --soft-2: #f1f3f5;
-  --brand: #c2410c;
-  --brand-2: #1d4ed8;
-  --good: #15803d;
-  --bad: #b91c1c;
-  --warn: #a16207;
-  --code: #111827;
-  --code-2: #0b1220;
-  --topbar: rgba(255,255,255,.96);
-  --nav-ink: #374151;
-  --active-bg: #fff7ed;
-  --hero-bg: linear-gradient(180deg, #fff, #fbfbfc);
-  --tile-bg: #fff;
-  --text-block: #28313f;
-  --tag-ink: #475467;
-  --meter-bg: #e5e7eb;
-  --inline-code-bg: #eef2f7;
-  --inline-code-ink: #0f3a73;
-  --blue-soft: #eff6ff;
-  --blue-ink: #1e3a8a;
-  --blue-border: #bfdbfe;
-  --warn-soft: #fffbeb;
-  --warn-ink: #713f12;
-  --warn-border: #fde68a;
-  --good-soft: #f0fdf4;
-  --good-ink: #14532d;
-  --good-border: #bbf7d0;
-  --bad-soft: #fef2f2;
-  --bad-border: #fecaca;
-  --shadow: 0 12px 28px rgba(15, 23, 42, .08);
-  --radius: 8px;
-  --mono: "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
-  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #070913;
+  --panel: #0F1326;
+  --panel-2: #141A33;
+  --tile-bg: #11162E;
+  --soft: #1D2342;
+  --soft-2: #171D38;
+  --brand: #8B2CF5;
+  --brand-2: #00E5FF;
+  --good: #00FF85;
+  --good-ink: #070913;
+  --bad: #FF3E6C;
+  --warn: #FF9F1C;
+  --ink: #D0E0FF;
+  --ink-strong: #F2F6FF;
+  --muted: #8A98C2;
+  --code: #0A0D1A;
+  --code-2: #060812;
+
+  --topbar: rgba(7, 9, 19, 0.82);
+  --glass: rgba(15, 19, 38, 0.82);
+  --nav-ink: #C2D2F5;
+  --active-bg: rgba(139, 44, 245, 0.16);
+  --active-border: rgba(139, 44, 245, 0.65);
+  --active-ink: #F2F6FF;
+  --hero-bg: linear-gradient(155deg, rgba(20, 26, 51, 0.96) 0%, rgba(15, 19, 38, 0.96) 55%, rgba(12, 16, 34, 0.98) 100%);
+  --grid-line: rgba(138, 152, 194, 0.06);
+  --text-block: #CBD9FA;
+  --tag-bg: rgba(23, 29, 56, 0.9);
+  --tag-ink: #B5C5EC;
+  --meter-bg: #1A2140;
+  --inline-code-bg: rgba(0, 229, 255, 0.1);
+  --inline-code-border: rgba(0, 229, 255, 0.22);
+  --inline-code-ink: #7CEEFF;
+
+  --aqua-soft: rgba(0, 229, 255, 0.08);
+  --aqua-ink: #B8F5FF;
+  --aqua-border: rgba(0, 229, 255, 0.28);
+
+  --warn-soft: rgba(255, 159, 28, 0.1);
+  --warn-ink: #FFD596;
+  --warn-border: rgba(255, 159, 28, 0.34);
+
+  --good-soft: rgba(0, 255, 133, 0.09);
+  --good-text: #7EFFBD;
+  --good-border: rgba(0, 255, 133, 0.32);
+
+  --bad-soft: rgba(255, 62, 108, 0.12);
+  --bad-text: #FF8AA6;
+  --bad-border: rgba(255, 62, 108, 0.38);
+
+  --shadow: 0 18px 44px rgba(2, 4, 12, 0.55);
+  --shadow-sm: 0 6px 20px rgba(2, 4, 12, 0.32);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --mono: "JetBrains Mono", "Cascadia Code", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --side: 292px;
+  --topbar-h: 74px;
+  color-scheme: dark;
 }
 
-:root[data-theme="dark"] {
-  --bg: #101418;
-  --panel: #171d23;
-  --panel-2: #1d242c;
-  --ink: #eef2f6;
-  --muted: #a7b0bd;
-  --soft: #2b3440;
-  --soft-2: #242c35;
-  --brand: #f97316;
-  --brand-2: #60a5fa;
-  --good: #4ade80;
-  --bad: #f87171;
-  --warn: #facc15;
-  --code: #0b1117;
-  --code-2: #070b10;
-  --topbar: rgba(23,29,35,.96);
-  --nav-ink: #d9e0ea;
-  --active-bg: #321f14;
-  --hero-bg: linear-gradient(180deg, #1b222a, #171d23);
-  --tile-bg: #171d23;
-  --text-block: #dce3eb;
-  --tag-ink: #c7d0dc;
-  --meter-bg: #313b47;
-  --inline-code-bg: #263241;
-  --inline-code-ink: #bfdbfe;
-  --blue-soft: #17283f;
-  --blue-ink: #bfdbfe;
-  --blue-border: #31517a;
-  --warn-soft: #332a13;
-  --warn-ink: #fde68a;
-  --warn-border: #70551b;
-  --good-soft: #12301f;
-  --good-ink: #bbf7d0;
-  --good-border: #2f6846;
-  --bad-soft: #35191d;
-  --bad-border: #7f2a32;
-  --shadow: 0 16px 34px rgba(0, 0, 0, .32);
-  color-scheme: dark;
+:root[data-theme="light"] {
+  --bg: #F4F6FC;
+  --panel: #FFFFFF;
+  --panel-2: #EAEEF9;
+  --tile-bg: #FFFFFF;
+  --soft: #D5DCF0;
+  --soft-2: #E4E9F7;
+  --brand: #6D1ED4;
+  --brand-2: #007791;
+  --good: #047844;
+  --good-ink: #FFFFFF;
+  --bad: #C9184A;
+  --warn: #B45309;
+  --ink: #0F1426;
+  --ink-strong: #090D1A;
+  --muted: #4A5678;
+  --code: #0B1020;
+  --code-2: #070B16;
+
+  --topbar: rgba(244, 246, 252, 0.88);
+  --glass: rgba(255, 255, 255, 0.92);
+  --nav-ink: #26304B;
+  --active-bg: rgba(109, 30, 212, 0.09);
+  --active-border: rgba(109, 30, 212, 0.45);
+  --active-ink: #4D12A1;
+  --hero-bg: linear-gradient(155deg, #FFFFFF 0%, #F4F7FF 60%, #ECEFF9 100%);
+  --grid-line: rgba(15, 20, 38, 0.045);
+  --text-block: #1E2740;
+  --tag-bg: #EDF1FA;
+  --tag-ink: #384466;
+  --meter-bg: #DCE2F3;
+  --inline-code-bg: #E8EFFA;
+  --inline-code-border: #CBD7EE;
+  --inline-code-ink: #005C73;
+
+  --aqua-soft: #EBF7FA;
+  --aqua-ink: #0B4B5C;
+  --aqua-border: #B3DEE8;
+
+  --warn-soft: #FEF6E7;
+  --warn-ink: #7A3805;
+  --warn-border: #F2CE92;
+
+  --good-soft: #E8F8F0;
+  --good-text: #045C35;
+  --good-border: #A6DFC3;
+
+  --bad-soft: #FDECEF;
+  --bad-text: #9E1239;
+  --bad-border: #F4B6C4;
+
+  --shadow: 0 14px 36px rgba(15, 20, 38, 0.08);
+  --shadow-sm: 0 4px 14px rgba(15, 20, 38, 0.05);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  position: relative;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(640px 420px at 14% -4%, rgba(139, 44, 245, 0.08), transparent 70%),
+    radial-gradient(560px 400px at 88% 8%, rgba(0, 229, 255, 0.07), transparent 70%),
+    radial-gradient(520px 360px at 52% 96%, rgba(139, 44, 245, 0.05), transparent 72%);
+}
+
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(640px 420px at 14% -4%, rgba(109, 30, 212, 0.06), transparent 70%),
+    radial-gradient(560px 400px at 88% 8%, rgba(0, 119, 145, 0.05), transparent 70%);
+}
+
+.topbar, .shell { position: relative; z-index: 1; }
 
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 input, textarea, select { background: var(--panel); color: var(--ink); }
 
+:focus-visible {
+  outline: 2px solid var(--brand-2);
+  outline-offset: 2px;
+}
+
+/* Scrollbar subtil */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--soft); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ==================== TOPBAR ==================== */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 20;
-  height: 58px;
+  z-index: 30;
+  min-height: var(--topbar-h);
   border-bottom: 1px solid var(--soft);
   background: var(--topbar);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 0 18px;
+  padding: 10px 20px;
 }
 
 .menu-btn {
   display: none;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   border: 1px solid var(--soft);
   background: var(--panel);
-  border-radius: 8px;
+  color: var(--ink-strong);
+  border-radius: var(--radius-sm);
+  align-items: center;
+  justify-content: center;
+  transition: border-color .16s ease, background .16s ease;
 }
+.menu-btn:hover { border-color: var(--brand); background: var(--panel-2); }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 190px;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 2px 8px 2px 2px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  flex-shrink: 0;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.brand:hover { opacity: 0.96; transform: translateY(-1px); }
+.brand:active { transform: scale(0.985); }
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.24)) drop-shadow(0 0 16px rgba(139, 44, 245, 0.26));
+}
+:root[data-theme="light"] .brand-logo {
+  filter: drop-shadow(0 3px 8px rgba(109, 30, 212, 0.2));
 }
 
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: var(--brand);
-  color: white;
-  display: grid;
-  place-items: center;
-  font-family: var(--mono);
-  font-size: .78rem;
+.brand-text { display: flex; flex-direction: column; gap: 2px; }
+.brand-name {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  background: linear-gradient(92deg, #A855F7 0%, #58A6FF 48%, #00FF85 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="light"] .brand-name {
+  background: linear-gradient(92deg, #6D1ED4 0%, #007791 52%, #047844 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.brand-sub {
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--soft);
+  background: var(--panel);
+  flex-shrink: 0;
+}
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: .8rem;
   font-weight: 700;
-  cursor: pointer;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.lang-btn:hover {
+  color: var(--ink-strong);
+  background: var(--soft-2);
+}
+.lang-btn.active {
+  background: var(--active-bg);
+  border-color: var(--active-border);
+  color: var(--active-ink);
+  box-shadow: 0 0 0 1px rgba(139, 44, 245, 0.14);
+}
+.lang-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.lang-btn.active .lang-dot {
+  opacity: 1;
+  background: var(--good);
+  box-shadow: 0 0 7px var(--good);
+}
+:root[data-theme="light"] .lang-btn.active .lang-dot {
+  box-shadow: none;
 }
 
-.brand strong { display: block; line-height: 1.05; }
-.brand span { color: var(--muted); font-size: .77rem; }
+.search-wrap {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 340px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search {
+  width: 100%;
+  border: 1px solid var(--soft);
+  background: var(--panel);
+  color: var(--ink-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 36px 9px 36px;
+  font-size: .88rem;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.search::placeholder, textarea::placeholder { color: var(--muted); }
+.search:hover { border-color: rgba(139, 44, 245, 0.45); }
+.search:focus {
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
+}
+:root[data-theme="light"] .search:focus {
+  box-shadow: 0 0 0 3px rgba(0, 119, 145, 0.14);
+}
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--soft-2);
+  border: 1px solid var(--soft);
+  border-radius: 5px;
+  padding: 1px 6px;
+  line-height: 1.4;
+  pointer-events: none;
+}
 
 .top-actions {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .progress-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   border: 1px solid var(--soft);
   background: var(--panel);
-  color: var(--muted);
+  color: var(--ink);
   border-radius: 999px;
-  padding: 6px 10px;
-  font-size: .82rem;
+  padding: 6px 12px;
+  font-size: .8rem;
+  font-weight: 600;
   white-space: nowrap;
 }
+.progress-mini {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--meter-bg);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.progress-mini > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--good));
+  transition: width .3s ease;
+}
 
-.search {
-  width: min(360px, 36vw);
+.icon-btn-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   border: 1px solid var(--soft);
   background: var(--panel);
-  border-radius: 8px;
-  padding: 9px 12px;
-  outline: none;
+  color: var(--ink);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color .16s ease, background .16s ease, color .16s ease;
 }
-.search::placeholder, textarea::placeholder { color: var(--muted); }
-.search:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
+.icon-btn-top:hover {
+  border-color: var(--brand);
+  background: var(--panel-2);
+  color: var(--ink-strong);
+}
+.icon-btn-top svg { width: 15px; height: 15px; flex-shrink: 0; }
+.icon-btn-top.danger:hover {
+  border-color: var(--bad);
+  color: var(--bad);
+}
 
-.shell { display: flex; min-height: calc(100vh - 58px); }
+/* ==================== SHELL & SIDEBAR ==================== */
+.shell {
+  display: flex;
+  min-height: calc(100vh - var(--topbar-h));
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 14, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 34;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.sidebar-backdrop.open { display: block; opacity: 1; }
 
 .sidebar {
   width: var(--side);
   flex: 0 0 var(--side);
   border-right: 1px solid var(--soft);
-  background: var(--panel);
-  padding: 16px 12px 24px;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  padding: 16px 12px 28px;
   position: sticky;
-  top: 58px;
-  height: calc(100vh - 58px);
+  top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
   overflow-y: auto;
 }
 
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 8px;
+}
+.sidebar-close {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--soft);
+  background: var(--panel-2);
+  color: var(--ink-strong);
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-close:hover { border-color: var(--brand); }
 .side-title {
-  padding: 8px 10px;
-  font-size: .74rem;
+  font-size: .7rem;
   text-transform: uppercase;
-  letter-spacing: .08em;
+  letter-spacing: .1em;
   color: var(--muted);
   font-weight: 800;
+}
+
+.side-group { margin-top: 14px; }
+.side-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px 5px;
+  color: var(--muted);
+}
+.side-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.side-group-label svg {
+  width: 14px;
+  height: 14px;
+  color: var(--brand-2);
+  flex-shrink: 0;
+}
+.side-group-pct {
+  font-family: var(--mono);
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--soft-2);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.side-group-pct.complete {
+  color: var(--good-text);
+  background: var(--good-soft);
 }
 
 .nav-item {
   width: 100%;
   text-align: left;
-  border: 0;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--nav-ink);
-  padding: 9px 10px;
-  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-sm);
   display: flex;
   gap: 8px;
   align-items: center;
   justify-content: space-between;
+  font-size: .88rem;
+  font-weight: 500;
+  transition: background .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease;
 }
-.nav-item:hover { background: var(--soft-2); }
-.nav-item.active { background: var(--active-bg); color: var(--brand); font-weight: 800; }
-.nav-item.done::after { content: "feito"; color: var(--good); font-size: .72rem; font-weight: 800; }
-.nav-item small { color: var(--muted); font-family: var(--mono); }
+.nav-item:hover {
+  background: var(--soft-2);
+  color: var(--ink-strong);
+}
+.nav-item.active {
+  background: var(--active-bg);
+  border-color: var(--active-border);
+  color: var(--active-ink);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(139, 44, 245, 0.14), inset 3px 0 0 var(--brand);
+}
+.nav-item-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nav-item-main svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--brand-2);
+}
+.nav-item-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav-item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.nav-item small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .73rem;
+}
+.done-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--good);
+  color: var(--good-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.done-badge svg { width: 11px; height: 11px; }
 
+/* ==================== MAIN CONTENT ==================== */
 .content {
   width: 100%;
-  padding: 28px;
+  min-width: 0;
+  padding: 26px 28px 40px;
 }
 
 .study-grid {
-  max-width: 1240px;
+  max-width: 1260px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) 326px;
   gap: 22px;
   align-items: start;
 }
+.study-grid > *,
+.hero-copy,
+.lesson-section,
+.lesson-section-body,
+.text-block {
+  min-width: 0;
+}
 
-.main-panel, .study-card, .lesson-card, .quiz-card, .exercise-card {
+.main-panel, .study-card, .lesson-card {
   background: var(--panel);
   border: 1px solid var(--soft);
   border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  box-shadow: var(--shadow-sm);
 }
 
-.main-panel { overflow: hidden; }
+.main-panel { overflow: hidden; min-width: 0; }
 
+/* ==================== HERO ==================== */
 .hero {
-  padding: 26px 28px;
+  position: relative;
+  padding: 30px 30px 28px;
   border-bottom: 1px solid var(--soft);
   background: var(--hero-bg);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.15));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.15));
+}
+.hero > * { position: relative; z-index: 1; }
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 188px;
+  gap: 24px;
+  align-items: center;
+}
+.hero-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 12px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--soft);
+  background: radial-gradient(circle at 50% 42%, rgba(139, 44, 245, 0.14), rgba(0, 229, 255, 0.06) 52%, transparent 78%), var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+:root[data-theme="light"] .hero-emblem {
+  background: radial-gradient(circle at 50% 42%, rgba(109, 30, 212, 0.1), rgba(0, 119, 145, 0.06) 54%, transparent 78%), #0B1020;
+  border-color: #232C50;
+}
+.hero-logo {
+  width: 150px;
+  height: 150px;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.25)) drop-shadow(0 0 24px rgba(139, 44, 245, 0.3));
+}
+.hero-wordmark {
+  font-size: 1.48rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: linear-gradient(92deg, #A855F7 0%, #58A6FF 48%, #00FF85 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .kicker {
-  color: var(--brand);
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--brand-2);
+  font-family: var(--mono);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .08em;
+  letter-spacing: .1em;
   font-size: .72rem;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+.kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 8px var(--good);
 }
 
-h1, h2, h3 { line-height: 1.18; margin: 0; letter-spacing: 0; }
-h1 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
-h2 { font-size: 1.35rem; margin-bottom: 12px; }
-h3 { font-size: 1.05rem; margin-bottom: 8px; }
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+h1 { font-size: clamp(1.7rem, 2.7vw, 2.35rem); font-weight: 800; }
+h2 { font-size: 1.24rem; font-weight: 800; margin-bottom: 14px; }
+h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
 p { margin: 0 0 12px; }
 
 .hero p {
   color: var(--muted);
-  max-width: 780px;
+  max-width: 720px;
   margin-top: 10px;
+  font-size: .96rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
+/* ==================== BUTTONS ==================== */
 .btn {
-  border: 1px solid var(--soft);
-  background: var(--panel);
-  color: var(--ink);
-  padding: 9px 13px;
-  border-radius: 8px;
-  font-weight: 800;
-  text-decoration: none;
-}
-.btn:hover { border-color: var(--brand-2); color: var(--brand-2); }
-.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-.btn.good { background: var(--good); border-color: var(--good); color: #fff; }
-.btn.ghost { background: transparent; }
-
-.section { padding: 24px 28px; border-bottom: 1px solid var(--soft); }
-.section:last-child { border-bottom: 0; }
-
-.module-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.module-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   border: 1px solid var(--soft);
   background: var(--panel-2);
-  border-radius: 8px;
-  padding: 15px;
-  min-height: 132px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  color: var(--ink-strong);
+  padding: 9px 15px;
+  border-radius: var(--radius-sm);
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .12s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease;
 }
-.module-card strong { font-size: .95rem; }
-.module-card span { color: var(--muted); font-size: .84rem; }
-.meter { height: 6px; background: var(--meter-bg); border-radius: 999px; overflow: hidden; margin-top: auto; }
-.meter > i { display: block; height: 100%; background: var(--good); width: 0; }
+.btn:hover:not(:disabled) {
+  border-color: var(--brand-2);
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
+.btn.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(139, 44, 245, 0.28);
+}
+.btn.primary:hover:not(:disabled) {
+  border-color: #A65BF8;
+  background: #9A42FA;
+  color: #FFFFFF;
+}
+:root[data-theme="light"] .btn.primary:hover:not(:disabled) {
+  background: #5B15B8;
+  border-color: #5B15B8;
+}
+
+.btn.good {
+  background: var(--good);
+  border-color: var(--good);
+  color: var(--good-ink);
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0, 255, 133, 0.22);
+}
+.btn.good:hover:not(:disabled) {
+  filter: brightness(1.06);
+  border-color: var(--good);
+  color: var(--good-ink);
+}
+:root[data-theme="light"] .btn.good {
+  box-shadow: 0 4px 12px rgba(4, 120, 68, 0.2);
+}
+:root[data-theme="light"] .btn.good:hover:not(:disabled) {
+  background: #036337;
+  filter: none;
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: var(--soft);
+  color: var(--ink);
+}
+.btn.ghost:hover:not(:disabled) {
+  background: var(--panel-2);
+  border-color: var(--brand);
+  color: var(--ink-strong);
+}
+
+.section { padding: 24px 30px; border-bottom: 1px solid var(--soft); }
+.section:last-child { border-bottom: 0; }
+
+/* ==================== DASHBOARD CARDS ==================== */
 .phase-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -322,57 +809,219 @@ p { margin: 0 0 12px; }
 
 .phase-card {
   border: 1px solid var(--soft);
-  background: var(--panel-2);
-  border-radius: 8px;
-  padding: 14px;
+  background: var(--tile-bg);
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color .18s ease, transform .18s ease;
 }
-.phase-card small {
-  display: block;
-  color: var(--brand);
-  font-weight: 900;
+.phase-card:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  transform: translateY(-2px);
+}
+.phase-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--brand-2);
+  letter-spacing: .06em;
   text-transform: uppercase;
-  letter-spacing: .08em;
-  margin-bottom: 7px;
 }
-.phase-card strong { display: block; margin-bottom: 6px; }
-.phase-card p { color: var(--muted); font-size: .88rem; margin: 0; }
+.phase-card strong {
+  color: var(--ink-strong);
+  font-size: .95rem;
+}
+.phase-card p {
+  color: var(--muted);
+  font-size: .84rem;
+  margin: 0;
+  line-height: 1.5;
+}
 
-.lesson-card { padding: 24px 28px; }
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.module-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--soft);
+  background: var(--tile-bg);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  min-height: 146px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.module-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(139, 44, 245, 0.12);
+}
+.module-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.module-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .96rem;
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+.module-card-title svg {
+  width: 16px;
+  height: 16px;
+  color: var(--brand-2);
+  flex-shrink: 0;
+}
+.module-card-pct {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.module-card-stat {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--brand-2);
+}
+.module-card-topics {
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.meter {
+  height: 6px;
+  background: var(--meter-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: auto;
+}
+.meter > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--good) 100%);
+  transition: width .35s ease;
+}
+
+.howto-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.howto-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--soft);
+  background: var(--tile-bg);
+  border-radius: var(--radius-sm);
+  color: var(--text-block);
+  font-size: .92rem;
+}
+.howto-step {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 7px;
+  background: var(--active-bg);
+  border: 1px solid var(--active-border);
+  color: var(--ink-strong);
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+.progress-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  border: 1px solid var(--soft);
+  font-size: .9rem;
+}
+.progress-summary strong { color: var(--ink-strong); }
+
+/* ==================== LESSON ==================== */
+.lesson-card {
+  padding: 28px 30px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
 .lesson-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 1px solid var(--soft);
-  background: var(--soft-2);
+  background: var(--tag-bg);
   color: var(--tag-ink);
   border-radius: 999px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   font-size: .74rem;
-  font-weight: 800;
+  font-weight: 700;
 }
-.tag.exam { background: var(--blue-soft); color: var(--brand-2); border-color: var(--blue-border); }
-.tag.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
-.tag.good { background: var(--good-soft); color: var(--good); border-color: var(--good-border); }
+.tag.exam {
+  background: var(--bad-soft);
+  color: var(--bad-text);
+  border-color: var(--bad-border);
+}
+.tag.warn { background: var(--warn-soft); color: var(--warn-ink); border-color: var(--warn-border); }
+.tag.good { background: var(--good-soft); color: var(--good-text); border-color: var(--good-border); }
 
-.lesson-body {
-  display: grid;
-  gap: 14px;
+.lesson-summary {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: .98rem;
 }
 
 .lesson-intro {
   border: 1px solid var(--soft);
   background: var(--panel-2);
-  border-radius: 8px;
-  padding: 14px;
-  margin-top: 16px;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-top: 18px;
 }
-.lesson-intro strong { display: block; margin-bottom: 8px; }
+.lesson-intro strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+}
 .lesson-map {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -384,258 +1033,899 @@ p { margin: 0 0 12px; }
   border-radius: 8px;
   padding: 8px 10px;
   color: var(--text-block);
-  font-size: .86rem;
+  font-size: .8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.lesson-map-idx {
+  font-family: var(--mono);
+  font-size: .72rem;
   font-weight: 700;
+  color: var(--brand-2);
+  flex-shrink: 0;
+}
+
+.lesson-body {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
 }
 
 .lesson-section {
   border: 1px solid var(--soft);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--tile-bg);
   overflow: hidden;
+  transition: border-color .18s ease;
 }
+.lesson-section:hover { border-color: rgba(139, 44, 245, 0.34); }
 .lesson-section-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: 12px;
+  padding: 13px 16px;
   border-bottom: 1px solid var(--soft);
   background: var(--panel-2);
 }
 .lesson-section-num {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: var(--blue-soft);
-  color: var(--brand-2);
-  font-weight: 900;
-  font-size: .82rem;
+  background: var(--active-bg);
+  border: 1px solid var(--active-border);
+  color: var(--ink-strong);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: .8rem;
 }
-.lesson-section-title { font-weight: 900; }
-.lesson-section-desc {
-  color: var(--muted);
-  font-size: .84rem;
-}
-.lesson-section-body { padding: 16px; }
+.lesson-section-title { font-weight: 800; color: var(--ink-strong); font-size: .95rem; }
+.lesson-section-desc { color: var(--muted); font-size: .82rem; }
+.lesson-section-body { padding: 18px; }
 .lesson-section-body > :last-child { margin-bottom: 0; }
 
-.text-block {
-  color: var(--text-block);
-  font-size: .98rem;
-}
-.text-block ul, .text-block ol { margin: 10px 0 0 22px; padding: 0; }
-.text-block li { margin: 6px 0; }
+.text-block { color: var(--text-block); font-size: .96rem; }
+.text-block strong { color: var(--ink-strong); }
+.text-block ul, .text-block ol { margin: 10px 0 0 20px; padding: 0; }
+.text-block li { margin: 7px 0; }
 
+/* ==================== CALLOUT ==================== */
 .callout {
-  border: 1px solid var(--blue-border);
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-  border-radius: 8px;
-  padding: 13px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--aqua-border);
+  border-left: 3px solid var(--brand-2);
+  background: var(--aqua-soft);
+  color: var(--aqua-ink);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  font-size: .93rem;
 }
-.callout.warn { border-color: var(--warn-border); background: var(--warn-soft); color: var(--warn-ink); }
-.callout.good { border-color: var(--good-border); background: var(--good-soft); color: var(--good-ink); }
+.callout-icon { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px; color: var(--brand-2); }
+.callout.warn {
+  border-color: var(--warn-border);
+  border-left-color: var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+.callout.warn .callout-icon { color: var(--warn); }
+.callout.good {
+  border-color: var(--good-border);
+  border-left-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good-text);
+}
+.callout.good .callout-icon { color: var(--good); }
 
 code {
   font-family: var(--mono);
   background: var(--inline-code-bg);
+  border: 1px solid var(--inline-code-border);
   color: var(--inline-code-ink);
-  border-radius: 5px;
-  padding: 1px 5px;
-  font-size: .88em;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: .86em;
 }
 
+/* ==================== CODEBOX (IDE STYLE) ==================== */
 .codebox {
   background: var(--code);
-  color: #dbeafe;
-  border-radius: 8px;
+  color: #DCE8FF;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 1px solid #263244;
+  border: 1px solid #1E2747;
+  box-shadow: 0 10px 24px rgba(3, 5, 14, 0.35);
 }
 .code-head {
   background: var(--code-2);
-  color: #93a4b8;
+  color: #8A9BC2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid #18203B;
   font-family: var(--mono);
   font-size: .76rem;
 }
-.code-head button {
-  border: 1px solid #334155;
-  color: #cbd5e1;
-  background: transparent;
-  border-radius: 6px;
-  padding: 4px 8px;
+.code-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
-pre {
-  margin: 0;
-  padding: 16px;
-  overflow-x: auto;
-  font-family: var(--mono);
-  font-size: .88rem;
-  line-height: 1.6;
-  tab-size: 4;
+.code-dots {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
 }
+.code-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+  background: #273258;
+}
+.code-dots i:nth-child(1) { background: rgba(255, 62, 108, 0.7); }
+.code-dots i:nth-child(2) { background: rgba(255, 159, 28, 0.7); }
+.code-dots i:nth-child(3) { background: rgba(0, 255, 133, 0.7); }
+.code-title {
+  color: #C7D6FA;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.code-lang {
+  font-size: .68rem;
+  color: #00E5FF;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #253054;
+  color: #C7D6FA;
+  background: rgba(20, 26, 51, 0.75);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-family: var(--sans);
+  font-size: .75rem;
+  font-weight: 600;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.copy-btn:hover { border-color: #00E5FF; color: #FFFFFF; }
+.copy-btn.copied {
+  border-color: #00FF85;
+  background: rgba(0, 255, 133, 0.14);
+  color: #00FF85;
+}
+.copy-btn svg { width: 13px; height: 13px; }
 
+.code-scroll { overflow-x: auto; }
+.code-pre {
+  margin: 0;
+  padding: 14px 0;
+  font-family: var(--mono);
+  font-size: .85rem;
+  line-height: 1.65;
+  tab-size: 4;
+  white-space: normal;
+  min-width: max-content;
+}
+.code-line {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  padding-right: 16px;
+  min-height: 1.65em;
+}
+.code-line:hover { background: rgba(139, 44, 245, 0.08); }
+.ln {
+  user-select: none;
+  -webkit-user-select: none;
+  text-align: right;
+  padding-right: 14px;
+  color: #4D5E87;
+  font-size: .78rem;
+}
+.cl { white-space: pre; color: #DCE8FF; }
+
+/* Syntax Highlighting Java (alto contraste em fundo escuro) */
+.tok-kw { color: #C084FC; font-weight: 600; }
+.tok-type { color: #38E8FF; }
+.tok-str { color: #5CFFAF; }
+.tok-num { color: #FFB347; }
+.tok-ann { color: #FF6B93; font-weight: 600; }
+.tok-com { color: #6F80A8; font-style: italic; }
+
+/* ==================== TABLES ==================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--soft);
+  border-radius: var(--radius-sm);
+}
 .compare {
   width: 100%;
+  min-width: 440px;
   border-collapse: collapse;
-  overflow: hidden;
-  border: 1px solid var(--soft);
-  border-radius: 8px;
   font-size: .9rem;
 }
-.compare th, .compare td { padding: 10px 12px; border-bottom: 1px solid var(--soft); text-align: left; vertical-align: top; }
-.compare th { background: var(--soft-2); }
+.compare th, .compare td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--soft);
+  text-align: left;
+  vertical-align: top;
+}
+.compare th {
+  background: var(--panel-2);
+  color: var(--ink-strong);
+  font-family: var(--mono);
+  font-size: .83rem;
+  font-weight: 700;
+  width: 30%;
+}
+.compare td { color: var(--text-block); }
+.compare tr:last-child th,
 .compare tr:last-child td { border-bottom: 0; }
 
-.lesson-nav {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.quiz-card, .exercise-card { padding: 18px; }
-.lesson-section .quiz-card,
-.lesson-section .exercise-card {
+/* ==================== EXERCISE & QUIZ ==================== */
+.quiz-card, .exercise-card {
   border: 0;
-  box-shadow: none;
   padding: 0;
   background: transparent;
 }
-.quiz-options { display: grid; gap: 8px; margin-top: 12px; }
+
+.exercise-card textarea {
+  width: 100%;
+  min-height: 185px;
+  background: var(--code);
+  color: #E2ECFF;
+  border: 1px solid #222C4F;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: .86rem;
+  line-height: 1.6;
+  tab-size: 4;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.exercise-card textarea:focus {
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
+}
+.editor-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: .76rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  display: none;
+  font-size: .9rem;
+}
+.result.show {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.result-icon { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px; }
+.result-body { min-width: 0; flex: 1; }
+.result-body ul { margin: 6px 0 0 18px; padding: 0; }
+.result-body li { margin: 3px 0; }
+
+.result.hint { background: var(--aqua-soft); color: var(--aqua-ink); border: 1px solid var(--aqua-border); }
+.result.ok { background: var(--good-soft); color: var(--good-text); border: 1px solid var(--good-border); }
+.result.no { background: var(--bad-soft); color: var(--bad-text); border: 1px solid var(--bad-border); }
+
+.quiz-options { display: grid; gap: 9px; margin-top: 12px; }
 .option {
   width: 100%;
   text-align: left;
   border: 1px solid var(--soft);
   background: var(--panel-2);
-  border-radius: 8px;
-  padding: 10px 12px;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: .92rem;
+  transition: border-color .15s ease, background .15s ease, transform .12s ease;
 }
-.option.correct { border-color: var(--good-border); background: var(--good-soft); color: var(--good); }
-.option.wrong { border-color: var(--bad-border); background: var(--bad-soft); color: var(--bad); }
-.feedback { margin-top: 10px; color: var(--muted); font-size: .92rem; }
-
-.exercise-card textarea, .notes textarea {
-  width: 100%;
-  min-height: 160px;
+.option:hover {
+  border-color: var(--brand);
+  background: var(--active-bg);
+  color: var(--ink-strong);
+}
+.opt-letter {
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--brand-2);
+  background: var(--tile-bg);
   border: 1px solid var(--soft);
-  border-radius: 8px;
+  border-radius: 6px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+.opt-text { flex: 1; }
+.opt-state {
+  display: none;
+  font-family: var(--mono);
+  font-size: .76rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.option.correct {
+  border-color: var(--good);
+  background: var(--good-soft);
+  color: var(--good-text);
+  font-weight: 600;
+}
+.option.correct .opt-letter {
+  background: var(--good);
+  border-color: var(--good);
+  color: var(--good-ink);
+}
+.option.correct .opt-state { display: inline-flex; color: var(--good-text); }
+
+.option.wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--bad-text);
+}
+.option.wrong .opt-letter {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #FFFFFF;
+}
+.option.wrong .opt-state { display: inline-flex; color: var(--bad-text); }
+
+.feedback {
+  margin-top: 12px;
+  font-size: .92rem;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+.feedback strong { color: var(--ink-strong); }
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--soft);
+}
+
+/* ==================== RIGHT COLUMN ==================== */
+.right-col {
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: calc(var(--topbar-h) + 18px);
+}
+.study-card { padding: 18px; }
+.study-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.study-card-head h3 { margin: 0; font-size: .96rem; }
+.card-counter {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--brand-2);
+  background: var(--soft-2);
+  border: 1px solid var(--soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.compact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.compact-list li { color: var(--nav-ink); font-size: .86rem; line-height: 1.45; }
+.check-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.check-box {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 2px 0 0;
+  border-radius: 5px;
+  border: 1.5px solid var(--soft);
+  background: var(--panel-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.check-box:hover { border-color: var(--good); }
+.check-box:checked {
+  background: var(--good);
+  border-color: var(--good);
+}
+.check-box:checked::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2.2px solid var(--good-ink);
+  border-bottom: 2.2px solid var(--good-ink);
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.compact-list li.checked .check-text {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(138, 152, 194, 0.5);
+}
+
+/* Flashcard */
+.flashcard {
+  border: 1px solid var(--soft);
+  background: linear-gradient(155deg, var(--panel-2), var(--tile-bg));
+  border-radius: var(--radius-sm);
+  padding: 15px;
+  min-height: 148px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.flashcard:hover {
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px rgba(139, 44, 245, 0.12);
+}
+.flash-q {
+  display: block;
+  font-weight: 700;
+  color: var(--ink-strong);
+  font-size: .94rem;
+}
+.flash-tap {
+  font-size: .75rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.flashcard.reveal .flash-tap { display: none; }
+.flash-answer {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(6px);
+  color: var(--text-block);
+  font-size: .88rem;
+  border-top: 1px solid transparent;
+  padding-top: 0;
+  transition: max-height .28s ease, opacity .24s ease, transform .24s ease, padding-top .24s ease, border-color .24s ease;
+}
+.flashcard.reveal .flash-answer {
+  max-height: 220px;
+  opacity: 1;
+  transform: translateY(0);
+  padding-top: 10px;
+  border-top-color: var(--soft);
+}
+
+/* Notes */
+.save-indicator {
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--good-text);
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+.save-indicator.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.notes textarea {
+  width: 100%;
+  min-height: 142px;
+  border: 1px solid var(--soft);
+  background: var(--panel-2);
+  color: var(--ink-strong);
+  border-radius: var(--radius-sm);
   padding: 12px;
   resize: vertical;
   font-family: var(--mono);
+  font-size: .84rem;
+  line-height: 1.55;
   outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
 }
-.exercise-card textarea:focus, .notes textarea:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(29,78,216,.12); }
-.exercise-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.result { margin-top: 10px; padding: 10px 12px; border-radius: 8px; display: none; }
-.result.show { display: block; }
-.result.hint { background: var(--blue-soft); color: var(--blue-ink); border: 1px solid var(--blue-border); }
-.result.ok { background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border); }
-.result.no { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad-border); }
-
-.right-col { display: grid; gap: 14px; position: sticky; top: 78px; }
-.study-card { padding: 16px; }
-.study-card h3 { margin-bottom: 10px; }
-.compact-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.compact-list li {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  color: var(--nav-ink);
-  font-size: .9rem;
+.notes textarea:focus {
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
 }
-.compact-list input { margin-top: 3px; }
-
-.flashcard {
-  border: 1px solid var(--soft);
-  background: var(--panel-2);
-  border-radius: 8px;
-  padding: 14px;
-  min-height: 145px;
-}
-.flashcard strong { display: block; margin-bottom: 8px; }
-.flash-answer { display: none; color: var(--text-block); }
-.flashcard.reveal .flash-answer { display: block; }
 
 .hidden { display: none !important; }
-.empty { color: var(--muted); padding: 18px; border: 1px dashed var(--soft); border-radius: 8px; }
+.empty {
+  color: var(--muted);
+  padding: 16px;
+  border: 1px dashed var(--soft);
+  border-radius: var(--radius-sm);
+  font-size: .85rem;
+  margin-top: 10px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1240px) {
+  .topbar { gap: 10px; padding: 10px 14px; }
+  .icon-btn-top .btn-label { display: none; }
+  .icon-btn-top { padding: 8px 10px; }
+  .search-wrap { flex: 1 1 160px; max-width: 260px; }
+}
 
 @media (max-width: 1040px) {
   .study-grid { grid-template-columns: 1fr; }
-  .right-col { position: static; }
+  .right-col {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .right-col .notes { grid-column: 1 / -1; }
   .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-layout { grid-template-columns: minmax(0, 1fr) 168px; gap: 18px; }
+  .hero-logo { width: 132px; height: 132px; }
+}
+
+@media (max-width: 860px) {
+  .progress-chip { display: none; }
+  .hero-layout { grid-template-columns: 1fr; gap: 18px; }
+  .hero-emblem {
+    order: -1;
+    max-width: 204px;
+    width: 100%;
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 760px) {
-  .menu-btn { display: block; }
-  .search { display: none; }
+  .topbar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 9px;
+  }
+  .menu-btn { display: inline-flex; order: 1; }
+  .brand { order: 2; margin-right: auto; gap: 9px; }
+  .brand-logo { width: 44px; height: 44px; flex-basis: 44px; }
+  .brand-name { font-size: 1.16rem; }
+  .brand-sub { display: none; }
+  .top-actions { order: 3; margin-left: 0; gap: 6px; }
+  .progress-chip { display: none; }
+  .icon-btn-top .btn-label { display: none; }
+  .icon-btn-top { padding: 8px 10px; }
+  .lang-switcher {
+    order: 4;
+    flex: 1 0 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lang-btn { padding: 8px 6px; font-size: .82rem; }
+  .search-wrap {
+    order: 5;
+    flex: 1 0 100%;
+    max-width: 100%;
+  }
+  .search-kbd { display: none; }
+
   .sidebar {
     position: fixed;
-    top: 58px;
+    top: 0;
     left: 0;
+    bottom: 0;
+    height: 100vh;
+    width: min(300px, 86vw);
+    max-width: 86vw;
     transform: translateX(-105%);
-    z-index: 30;
+    z-index: 40;
+    background: var(--panel);
     box-shadow: var(--shadow);
-    transition: transform .18s ease;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1);
   }
   .sidebar.open { transform: translateX(0); }
-  .content { padding: 16px; }
-  .hero, .section, .lesson-card { padding: 20px; }
-  .module-grid { grid-template-columns: 1fr; }
-  .phase-grid, .lesson-map { grid-template-columns: 1fr; }
-  .top-actions { gap: 6px; }
-  .top-actions .btn { width: auto; padding: 8px 10px; }
-  .progress-chip { display: none; }
-  .lesson-nav { flex-direction: column; }
-  .btn { width: 100%; text-align: center; }
+  .sidebar-close { display: inline-flex; }
+
+  .right-col { grid-template-columns: 1fr; }
+  .right-col .notes { grid-column: auto; }
+  .content { padding: 14px; }
+  .hero, .section, .lesson-card { padding: 20px 16px; }
+  .module-grid, .phase-grid, .lesson-map { grid-template-columns: 1fr; }
+  .lesson-nav { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn, .lesson-nav .btn { width: 100%; }
+  .code-line { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .ln { padding-right: 10px; }
+}
+
+@media (max-width: 420px) {
+  .topbar { padding: 8px 10px; gap: 8px; }
+  .brand-logo { width: 38px; height: 38px; flex-basis: 38px; }
+  .brand-name { font-size: 1.06rem; }
+  .content { padding: 10px; }
+  .hero, .section, .lesson-card { padding: 16px 13px; }
+  .lesson-section-body { padding: 14px 12px; }
+  .study-card { padding: 14px; }
+  .code-head { flex-wrap: wrap; padding: 8px 10px; }
+  .compare { min-width: 320px; font-size: .84rem; }
+  .compare th, .compare td { padding: 9px 10px; }
+  .hero-emblem { max-width: 184px; padding: 12px 10px 10px; }
+  .hero-logo { width: 114px; height: 114px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;pointer-events:none" aria-hidden="true">
+  <defs>
+    <linearGradient id="jd-brace-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FF9D"/>
+      <stop offset="55%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="jd-brace-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="jd-trace-l" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#9B5CFF"/>
+    </linearGradient>
+    <linearGradient id="jd-steam" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#A5B4FC" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#C4B5FD" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="jd-cup" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8D4F4"/>
+      <stop offset="42%" stop-color="#EFF8FF"/>
+      <stop offset="76%" stop-color="#C7D2FE"/>
+      <stop offset="100%" stop-color="#8B6BE8"/>
+    </linearGradient>
+    <linearGradient id="jd-saucer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7E5CE6"/>
+      <stop offset="50%" stop-color="#E2F4FF"/>
+      <stop offset="100%" stop-color="#A5B4FC"/>
+    </linearGradient>
+    <radialGradient id="jd-coffee" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#7A4426"/>
+      <stop offset="65%" stop-color="#4A2512"/>
+      <stop offset="100%" stop-color="#2D150A"/>
+    </radialGradient>
+    <linearGradient id="jd-body" x1="15%" y1="100%" x2="85%" y2="0%">
+      <stop offset="0%" stop-color="#B794F6"/>
+      <stop offset="46%" stop-color="#CBE4FF"/>
+      <stop offset="82%" stop-color="#A9F5F0"/>
+      <stop offset="100%" stop-color="#95FFD8"/>
+    </linearGradient>
+    <linearGradient id="jd-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E759E"/>
+      <stop offset="52%" stop-color="#3E4B8C"/>
+      <stop offset="100%" stop-color="#6B46C1"/>
+    </linearGradient>
+    <linearGradient id="jd-stroke" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9B5CFF"/>
+      <stop offset="50%" stop-color="#38E8FF"/>
+      <stop offset="100%" stop-color="#00FF85"/>
+    </linearGradient>
+    <linearGradient id="jd-screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A5878"/>
+      <stop offset="55%" stop-color="#1E3F5E"/>
+      <stop offset="100%" stop-color="#23305C"/>
+    </linearGradient>
+
+    <g id="javadex-emblem">
+      <!-- Circuito topo-esquerdo -->
+      <path d="M 35 29 V 22 Q 35 17 40 17 H 58" fill="none" stroke="url(#jd-brace-l)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="35" cy="29" r="2.3" fill="#00F5D4"/>
+
+      <!-- Circuito lateral-esquerdo -->
+      <path d="M 15 62 V 83 Q 15 88 20 88 H 27" fill="none" stroke="url(#jd-trace-l)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="15" cy="62" r="2.3" fill="#38BDF8"/>
+      <circle cx="27" cy="88" r="2.2" fill="#9B5CFF"/>
+
+      <!-- Circuito fundo-direito -->
+      <path d="M 88 86 V 93 Q 88 97 84 97 H 73" fill="none" stroke="url(#jd-brace-r)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="73" cy="97" r="2.3" fill="#9B5CFF"/>
+
+      <!-- Chavetas { } no vapor -->
+      <path d="M 71 10 C 66.5 10 65.5 13 65.5 16.5 C 65.5 19.5 63.8 21 61.5 22 C 63.8 23 65.5 24.5 65.5 27.5 C 65.5 31 66.5 34 71 34" fill="none" stroke="url(#jd-brace-l)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 94 19 C 98.2 19 99.2 21.8 99.2 25 C 99.2 27.8 100.8 29.2 103 30 C 100.8 30.8 99.2 32.2 99.2 35 C 99.2 38.2 98.2 41 94 41" fill="none" stroke="url(#jd-brace-r)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Fios de vapor do café -->
+      <path d="M 76 47 C 72.5 40 79.5 34.5 75.5 26.5 C 72.5 20.5 76.5 15.5 78.5 12" fill="none" stroke="url(#jd-steam)" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M 83.5 48 C 80 41 88 35 84 26 C 81 20 85 15 86.5 11.5" fill="none" stroke="url(#jd-steam)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 89.5 48 C 93 42.5 87.5 37.5 91 31" fill="none" stroke="url(#jd-steam)" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Pires + Chávena de café -->
+      <ellipse cx="81" cy="80.5" rx="22.5" ry="6.8" fill="url(#jd-saucer)" stroke="#3D2C7A" stroke-width="1.2"/>
+      <ellipse cx="81" cy="79" rx="16.5" ry="4.2" fill="#232B56" opacity="0.45"/>
+      <!-- Asa da chávena -->
+      <path d="M 96 55 H 101.2 C 106 55 107.6 59.3 106.5 63.8 C 105.4 68.2 101 70.6 95.8 70.6 H 93.2" fill="none" stroke="url(#jd-cup)" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 96.5 55.2 H 101 C 105 55.2 106.4 58.8 105.5 62.6" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+      <!-- Corpo da chávena -->
+      <path d="M 62 51 H 98.2 L 96 68.5 C 94.8 76 88.8 79.8 80.1 79.8 C 71.4 79.8 65.4 76 64.2 68.5 Z" fill="url(#jd-cup)" stroke="#242E5C" stroke-width="1.3"/>
+      <!-- Borda e café -->
+      <ellipse cx="80.1" cy="51" rx="18.1" ry="5.5" fill="#E3F6FF" stroke="#313E73" stroke-width="1.2"/>
+      <ellipse cx="80.1" cy="51.7" rx="14.9" ry="3.9" fill="url(#jd-coffee)"/>
+      <path d="M 71 50.8 Q 78 49.4 86.5 50.4" fill="none" stroke="#C58B60" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Consola portátil Dex em 3D subtil -->
+      <g transform="rotate(-16 48 64)">
+        <!-- Sombra projetada sobre a chávena -->
+        <rect x="29" y="29" width="46.5" height="71" rx="9" fill="#070913" opacity="0.42"/>
+        <!-- Lateral 3D esquerda -->
+        <path d="M 24.5 29.5 L 30.5 26.5 V 97.5 L 24.5 94.5 C 22.8 93.5 22 91.8 22 89.5 V 34 C 22 31.8 22.8 30.3 24.5 29.5 Z" fill="url(#jd-side)" stroke="#171E3E" stroke-width="1.3"/>
+        <rect x="23.8" y="45" width="2.4" height="11" rx="1" fill="#0D132B"/>
+        <rect x="23.8" y="61" width="2.4" height="6" rx="1" fill="#0D132B"/>
+        <!-- Corpo frontal da consola -->
+        <path d="M 32 26.5 H 68.5 C 71.3 26.5 73.5 28.7 73.5 31.5 V 84.5 C 73.5 92.2 67.3 98 59.8 98 H 32 C 29.2 98 27 95.8 27 93 V 31.5 C 27 28.7 29.2 26.5 32 26.5 Z" fill="url(#jd-body)" stroke="url(#jd-stroke)" stroke-width="1.8"/>
+        <!-- Detalhe superior -->
+        <line x1="33" y1="30" x2="67" y2="30" stroke="#FFFFFF" stroke-width="0.9" opacity="0.55"/>
+        <!-- Moldura de ecrã -->
+        <rect x="32.5" y="33" width="35.5" height="27.5" rx="4.2" fill="#2A355E" stroke="#161D3A" stroke-width="1.3"/>
+        <circle cx="34.7" cy="43.5" r="1.2" fill="#00FF85"/>
+        <!-- Ecrã interior -->
+        <rect x="37" y="36.5" width="27" height="20.5" rx="2.4" fill="url(#jd-screen)" stroke="#0E1530" stroke-width="1.1"/>
+        <!-- Símbolo </> -->
+        <path d="M 46.6 43.1 L 42.3 46.7 L 46.6 50.3" fill="none" stroke="#E8FFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 52 42.2 L 49 51.2" fill="none" stroke="#8CFFE0" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M 54.4 43.1 L 58.7 46.7 L 54.4 50.3" fill="none" stroke="#E8FFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- D-pad -->
+        <path d="M 37.8 68.2 H 41.8 V 72.5 H 46.2 V 76.5 H 41.8 V 80.8 H 37.8 V 76.5 H 33.4 V 72.5 H 37.8 Z" fill="#313E6B" stroke="#161D3A" stroke-width="1.2" stroke-linejoin="round"/>
+        <circle cx="39.8" cy="74.5" r="1.4" fill="#1D264A"/>
+        <!-- Botões A / B -->
+        <circle cx="56.5" cy="76.5" r="4" fill="#1DF29B" stroke="#132B3D" stroke-width="1.2"/>
+        <circle cx="55.3" cy="75.2" r="1.1" fill="#C9FFE7" opacity="0.8"/>
+        <circle cx="65" cy="71.6" r="4" fill="#F44985" stroke="#2D1638" stroke-width="1.2"/>
+        <circle cx="63.8" cy="70.3" r="1.1" fill="#FFC2D7" opacity="0.8"/>
+        <!-- Select / Start -->
+        <rect x="42.5" y="86.8" width="6.8" height="2.4" rx="1.2" transform="rotate(-24 45.9 88)" fill="#354270"/>
+        <rect x="51" y="86.8" width="6.8" height="2.4" rx="1.2" transform="rotate(-24 54.4 88)" fill="#354270"/>
+        <!-- Ranhuras do altifalante -->
+        <g stroke="#3A4778" stroke-width="1.35" stroke-linecap="round">
+          <line x1="60.5" y1="88.5" x2="64.5" y2="93.5"/>
+          <line x1="63.5" y1="86.5" x2="67.5" y2="91.5"/>
+          <line x1="66.5" y1="84.5" x2="70.2" y2="89.2"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+</svg>
+
 <header class="topbar">
-  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">&#9776;</button>
-  <div class="brand" role="button" tabindex="0" onclick="showDashboard()">
-    <div class="brand-mark" role="button" tabindex="0" onclick="showDashboard()">JDX</div>
-    <div>
-      <strong>JavaDex</strong>
-      <span>guia para passar à cadeira</span>
-    </div>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Abrir menu de navegação" aria-controls="sidebar" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
+  <button type="button" class="brand" onclick="showDashboard()">
+    <svg class="brand-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#javadex-emblem"/></svg>
+    <span class="brand-text">
+      <strong class="brand-name">JavaDex</strong>
+      <span class="brand-sub" id="brandSub">Guia de estudo de Java</span>
+    </span>
+  </button>
+
+  <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Escolher linguagem de programação">
+    <button type="button" class="lang-btn active" data-lang="java" aria-pressed="true" onclick="setLanguage('java')">
+      <span class="lang-dot" aria-hidden="true"></span>Java
+    </button>
+    <button type="button" class="lang-btn" data-lang="python" aria-pressed="false" onclick="setLanguage('python')">
+      <span class="lang-dot" aria-hidden="true"></span>Python
+    </button>
+    <button type="button" class="lang-btn" data-lang="c" aria-pressed="false" onclick="setLanguage('c')">
+      <span class="lang-dot" aria-hidden="true"></span>C
+    </button>
   </div>
-  <input class="search" id="search" placeholder="Pesquisar: herança, arrays, exceções..." autocomplete="off">
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-3.5-3.5"/>
+    </svg>
+    <input class="search" id="search" type="search" placeholder="Pesquisar Java: herança, arrays, exceções..." autocomplete="off" aria-label="Pesquisar lições">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
+  </div>
+
   <div class="top-actions">
-    <span class="progress-chip" id="progressChip">0% concluído</span>
-    <button class="btn ghost" id="themeBtn" type="button" onclick="toggleTheme()">Modo escuro</button>
-    <button class="btn ghost" onclick="resetProgress()">Limpar progresso</button>
+    <span class="progress-chip" id="progressChip" aria-live="polite">
+      <span class="progress-mini"><i style="width:0%"></i></span>
+      <span>0% concluído</span>
+    </span>
+    <button class="icon-btn-top" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema"></button>
+    <button class="icon-btn-top danger" type="button" onclick="resetProgress()" aria-label="Limpar progresso" title="Limpar progresso">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>
+      </svg>
+      <span class="btn-label">Limpar progresso</span>
+    </button>
   </div>
 </header>
 
+<div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
 <div class="shell">
-  <aside class="sidebar" id="sidebar"></aside>
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do percurso Java"></aside>
   <main class="content">
     <div class="study-grid">
       <div class="main-panel" id="main"></div>
       <aside class="right-col">
         <section class="study-card">
-          <h3>Checklist de exame</h3>
+          <div class="study-card-head">
+            <h3>Checklist de exame</h3>
+            <span class="card-counter" id="checklistCount">0/10</span>
+          </div>
           <ul class="compact-list" id="examChecklist"></ul>
         </section>
         <section class="study-card">
-          <h3>Flashcard rápido</h3>
-          <div class="flashcard" id="flashcard"></div>
+          <div class="study-card-head">
+            <h3>Flashcard rápido</h3>
+            <span class="card-counter" id="flashCount">1/8</span>
+          </div>
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" onclick="revealFlash()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealFlash();}" aria-label="Cartão de revisão: clique para revelar resposta"></div>
           <div class="exercise-actions">
-            <button class="btn" onclick="revealFlash()">Ver resposta</button>
-            <button class="btn" onclick="nextFlash()">Outro</button>
+            <button type="button" class="btn primary" onclick="revealFlash()">Ver resposta</button>
+            <button type="button" class="btn ghost" onclick="nextFlash()">Seguinte</button>
           </div>
         </section>
         <section class="study-card notes">
-          <h3>As minhas notas</h3>
+          <div class="study-card-head">
+            <h3>As minhas notas</h3>
+            <span class="save-indicator" id="notesSaved" aria-live="polite">Guardado</span>
+          </div>
           <textarea id="notes" placeholder="Aponta dúvidas, erros que repetes e mini-resumos..."></textarea>
         </section>
       </aside>
@@ -644,7 +1934,7 @@ pre {
 </div>
 
 <script>
-const savedTheme = localStorage.getItem("javadex-theme") || "light";
+const savedTheme = localStorage.getItem("javadex-theme") || "dark";
 document.documentElement.dataset.theme = savedTheme;
 
 const lessons = [
@@ -1450,14 +2740,1247 @@ const flashcards = [
   ["O que é encapsulamento?", "Esconder estado interno e expor operações controladas por métodos."]
 ];
 
-let state = JSON.parse(localStorage.getItem("javadex-state") || "{}");
-state.done = state.done || [];
-state.checks = state.checks || {};
-state.current = state.current || lessons[0].id;
-let flashIndex = Number(localStorage.getItem("javadex-flash") || "0");
+const pythonLessons = [
+  {
+    id: "py-plano",
+    module: "Começar bem",
+    title: "Como estudar Python",
+    level: "base",
+    minutes: 12,
+    exam: true,
+    summary: "Método de estudo, interpretador, indentação obrigatória e o que mais sai em exames de Python.",
+    body: [
+      {type:"text", html:`
+        <p>Python é uma linguagem <strong>interpretada</strong> com sintaxe limpa e foco na legibilidade. Tal como em Java, aprende-se a programar a escrever código pequeno, testar no terminal e resolver exercícios sem copiar.</p>
+        <ul>
+          <li><strong>Executar script:</strong> <code>python3 main.py</code> (ou <code>python main.py</code> no Windows).</li>
+          <li><strong>REPL interativo:</strong> corre <code>python3</code> sem argumentos para testar expressões na hora.</li>
+          <li><strong>Indentação define blocos:</strong> não há chavetas <code>{}</code>; usa sempre 4 espaços consistentes.</li>
+          <li><strong>Prioridade para exame:</strong> tipos, ciclos, funções, listas, slicing, dicionários, strings, ficheiros, exceções e POO.</li>
+        </ul>`},
+      {type:"callout", tone:"good", html:"Regra de ouro em Python: nunca mistures tabs e espaços na indentação. Um único espaço a mais gera <code>IndentationError</code>."},
+      {type:"code", title:"main.py", code:`nome = "JavaDex"
+print(f"Olá, {nome}!")
+
+for i in range(1, 4):
+    print("Passo", i)`},
+      {type:"table", rows:[
+        ["Interpretador", "Executa o código diretamente sem passo manual de compilação."],
+        ["REPL", "Consola interativa ideal para experimentar listas, strings e funções."],
+        ["Indentação", "4 espaços por nível; delimita blocos de if, for, def e class."],
+        ["PEP 8", "Guia de estilo oficial: snake_case para variáveis e funções."],
+        ["f-string", "Forma moderna de formatar texto: f\"Nota: {nota:.1f}\"."]
+      ]},
+      {type:"exercise", id:"ex-py-plano", prompt:"Escreve um programa Python que guarda o teu nome numa variável e imprime uma saudação com print.", starter:`# Escreve o teu código aqui
+nome = ""
+`, checks:[
+        {re:"nome\\s*=", msg:"Define a variável nome."},
+        {re:"print\\s*\\(", msg:"Usa print(...) para mostrar a saudação."}
+      ], hint:"Exemplo: nome = \"Ana\" seguido de print(f\"Olá, {nome}!\")"}
+    ],
+    quiz: {
+      q: "Como são delimitados os blocos de código em Python?",
+      options: ["Pela indentação (espaços no início da linha).", "Por chavetas { }.", "Por palavras begin e end.", "Por ponto e vírgula ; no fim da linha."],
+      answer: 0,
+      explain: "Em Python, os dois pontos (:) iniciam o bloco e a indentação consistente define o que pertence a esse bloco."
+    }
+  },
+  {
+    id: "py-sintaxe",
+    module: "Fundamentos",
+    title: "Variáveis, tipos e operadores",
+    level: "base",
+    minutes: 20,
+    exam: true,
+    summary: "Tipagem dinâmica, tipos base, divisão real vs inteira, input() e conversões.",
+    body: [
+      {type:"text", html:`
+        <p>Python tem <strong>tipagem dinâmica</strong> e forte: não declaras o tipo da variável ao criá-la, mas o valor tem um tipo bem definido.</p>
+        <ul>
+          <li>Tipos básicos: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> e <code>None</code>.</li>
+          <li><code>/</code> faz sempre divisão real (<code>5 / 2 == 2.5</code>); <code>//</code> faz divisão inteira (<code>5 // 2 == 2</code>).</li>
+          <li><code>**</code> calcula potência (<code>2 ** 3 == 8</code>) e <code>%</code> dá o resto.</li>
+          <li><code>input()</code> devolve sempre <code>str</code>: converte com <code>int()</code> ou <code>float()</code> antes de fazer contas.</li>
+        </ul>`},
+      {type:"code", title:"tipos.py", code:`nome = "Rita"
+nota1 = 14.5
+nota2 = 16.0
+media = (nota1 + nota2) / 2
+aprovado = media >= 9.5
+
+inteira = 7 // 2   # 3
+real = 7 / 2       # 3.5
+potencia = 2 ** 4  # 16
+
+print(f"{nome}: média {media:.2f} | aprovado={aprovado}")`},
+      {type:"callout", tone:"warn", html:"Armadilha clássica: <code>input()</code> devolve texto. <code>\"10\" + \"5\"</code> dá <code>\"105\"</code> e não <code>15</code>. Usa <code>int(input())</code> ou <code>float(input())</code>."},
+      {type:"table", rows:[
+        ["/", "Divisão real; devolve sempre float."],
+        ["//", "Divisão inteira (descarta a parte decimal)."],
+        ["%", "Resto da divisão inteira (módulo)."],
+        ["**", "Exponenciação (potência)."],
+        ["and / or / not", "Operadores lógicos em Python (por extenso)."]
+      ]},
+      {type:"exercise", id:"ex-py-sintaxe", prompt:"Cria variáveis nome, nota1 e nota2, calcula a média e imprime se está aprovado com media >= 9.5.", starter:`nome = "Diogo"
+nota1 = 12.0
+nota2 = 15.0
+
+# calcula a media e verifica aprovacao
+`, checks:[
+        {re:"nota1\\s*=", msg:"Define nota1."},
+        {re:"nota2\\s*=", msg:"Define nota2."},
+        {re:"media\\s*=\\s*\\(?\\s*nota1\\s*\\+\\s*nota2", msg:"Calcula media a partir de nota1 e nota2."},
+        {re:">=\\s*9\\.5", msg:"Compara a média com 9.5."},
+        {re:"print\\s*\\(", msg:"Imprime o resultado com print."}
+      ], hint:"media = (nota1 + nota2) / 2 e depois print(media >= 9.5)"}
+    ],
+    quiz: {
+      q: "Qual é o resultado da expressão 7 // 2 em Python?",
+      options: ["3", "3.5", "4", "Erro de tipo"],
+      answer: 0,
+      explain: "O operador // executa divisão inteira (floor division), resultando em 3."
+    }
+  },
+  {
+    id: "py-controlo",
+    module: "Fundamentos",
+    title: "Condições e ciclos",
+    level: "base",
+    minutes: 25,
+    exam: true,
+    summary: "if/elif/else, for com range(), while, enumerate, break e continue.",
+    body: [
+      {type:"text", html:`
+        <p>Em Python, as decisões usam <code>if</code>, <code>elif</code> e <code>else</code>, e a repetição faz-se sobretudo com <code>for</code> sobre sequências ou <code>range()</code>.</p>
+        <ul>
+          <li><code>range(n)</code> gera de <code>0</code> até <code>n - 1</code>.</li>
+          <li><code>range(1, 101)</code> gera de <code>1</code> até <code>100</code> (o fim é exclusivo).</li>
+          <li><code>enumerate(lista)</code> devolve pares <code>(indice, valor)</code>.</li>
+          <li><code>while</code> repete enquanto a condição for verdadeira; cuidado com ciclos infinitos.</li>
+        </ul>`},
+      {type:"code", title:"ciclos.py", code:`valores = [4, -2, 7, 0, -1]
+positivos = 0
+
+for v in valores:
+    if v > 0:
+        positivos += 1
+
+for idx, v in enumerate(valores):
+    print(f"índice {idx} -> {v}")
+
+print("Positivos:", positivos)`},
+      {type:"callout", tone:"warn", html:"Atenção ao <code>range(1, 100)</code>: pára em <code>99</code>! Para incluir <code>100</code> tens de escrever <code>range(1, 101)</code>."},
+      {type:"exercise", id:"ex-py-controlo", prompt:"Escreve um ciclo for que soma todos os números pares de 1 a 100 (incluindo 100).", starter:`soma = 0
+
+# escreve o ciclo aqui
+
+print(soma)`, checks:[
+        {re:"for\\s+\\w+\\s+in\\s+range\\s*\\(", msg:"Usa um ciclo for com range(...)."},
+        {re:"101", msg:"O limite superior em range é exclusivo; usa 101 para incluir 100."},
+        {re:"%\\s*2\\s*==\\s*0|,\\s*2\\s*\\)", msg:"Filtra pares com % 2 == 0 ou passo 2 no range."},
+        {re:"soma\\s*(\\+=|=)", msg:"Atualiza a variável soma."}
+      ], hint:"for n in range(1, 101): if n % 2 == 0: soma += n"}
+    ],
+    quiz: {
+      q: "Que números gera range(2, 6)?",
+      options: ["2, 3, 4, 5", "2, 3, 4, 5, 6", "3, 4, 5, 6", "0, 1, 2, 3, 4, 5"],
+      answer: 0,
+      explain: "Em range(início, fim), o início é incluído e o fim é sempre excluído."
+    }
+  },
+  {
+    id: "py-funcoes",
+    module: "Fundamentos",
+    title: "Funções, parâmetros e return",
+    level: "base",
+    minutes: 24,
+    exam: true,
+    summary: "def, parâmetros por omissão, múltiplos retornos e âmbito de variáveis.",
+    body: [
+      {type:"text", html:`
+        <p>Funções em Python definem-se com <code>def</code>. Uma função sem <code>return</code> devolve automaticamente <code>None</code>.</p>
+        <ul>
+          <li><strong>Parâmetros por omissão:</strong> <code>def saudar(nome="estudante"):</code>.</li>
+          <li><strong>Múltiplos retornos:</strong> <code>return minimo, maximo</code> devolve um tuplo que podes desempacotar.</li>
+          <li><strong>Âmbito:</strong> variáveis criadas dentro da função são locais.</li>
+          <li>Evita valores mutáveis como default (ex: não uses <code>def f(lista=[]):</code>).</li>
+        </ul>`},
+      {type:"code", title:"funcoes.py", code:`def media(a, b):
+    return (a + b) / 2
+
+def limites(valores):
+    return min(valores), max(valores)
+
+m = media(12, 16)
+lo, hi = limites([4, 9, 2, 15])
+print(m, lo, hi)`},
+      {type:"callout", tone:"good", html:"Em exame, separa sempre o cálculo (função com <code>return</code>) da escrita no ecrã (<code>print</code>). Nunca confundas <code>print</code> com <code>return</code>."},
+      {type:"exercise", id:"ex-py-funcoes", prompt:"Cria uma função maior(a, b) que devolve o maior de dois números.", starter:`def maior(a, b):
+    # completa aqui
+    pass
+
+print(maior(5, 9))`, checks:[
+        {re:"def\\s+maior\\s*\\(\\s*a\\s*,\\s*b\\s*\\)", msg:"Define def maior(a, b):."},
+        {re:"return", msg:"Devolve o resultado com return."},
+        {re:"if|max\\s*\\(", msg:"Compara a e b (com if ou max)."}
+      ], hint:"if a > b: return a else: return b"}
+    ],
+    quiz: {
+      q: "O que devolve uma função Python que termina sem instrução return?",
+      options: ["None", "0", "False", "Erro de execução"],
+      answer: 0,
+      explain: "Qualquer função sem return explícito devolve None."
+    }
+  },
+  {
+    id: "py-colecoes",
+    module: "Dados",
+    title: "Listas, tuplos e slicing",
+    level: "base",
+    minutes: 30,
+    exam: true,
+    summary: "Índices negativos, slicing [inicio:fim:passo], mutabilidade e cópia segura.",
+    body: [
+      {type:"text", html:`
+        <p>Listas (<code>[...]</code>) são sequências ordenadas e <strong>mutáveis</strong>. Tuplos (<code>(...)</code>) são ordenados e <strong>imutáveis</strong>.</p>
+        <ul>
+          <li>Último elemento: <code>lista[-1]</code>.</li>
+          <li>Slicing: <code>lista[1:4]</code> devolve sublista dos índices 1, 2 e 3; <code>lista[::-1]</code> inverte.</li>
+          <li>Métodos comuns: <code>append</code>, <code>extend</code>, <code>pop</code>, <code>remove</code>, <code>sort</code>.</li>
+          <li><code>b = a</code> cria outra referência à mesma lista; para copiar usa <code>a.copy()</code> ou <code>a[:]</code>.</li>
+        </ul>`},
+      {type:"code", title:"listas.py", code:`notas = [12, 15, 9, 18]
+notas.append(14)
+
+print(notas[0], notas[-1])     # 12 14
+print(notas[1:4])              # [15, 9, 18]
+print(notas[::-1])             # invertida
+
+ordenada = sorted(notas)       # nova lista sem alterar a original
+media = sum(notas) / len(notas)`},
+      {type:"table", rows:[
+        ["list [1, 2]", "Mutável; permite append, pop e alterar posições."],
+        ["tuple (1, 2)", "Imutável; útil para registos fixos e chaves de dict."],
+        ["lista.sort()", "Ordena a própria lista in-place e devolve None."],
+        ["sorted(lista)", "Devolve uma nova lista ordenada."],
+        ["a[:] / a.copy()", "Cria cópia independente da lista."]
+      ]},
+      {type:"exercise", id:"ex-py-listas", prompt:"Implementa maior_valor(valores) percorrendo a lista com um ciclo e devolvendo o maior elemento.", starter:`def maior_valor(valores):
+    maior = valores[0]
+    # percorre a lista
+
+    return maior`, checks:[
+        {re:"def\\s+maior_valor\\s*\\(\\s*valores\\s*\\)", msg:"Define def maior_valor(valores):."},
+        {re:"valores\\[0\\]", msg:"Inicializa com valores[0]."},
+        {re:"for\\s+\\w+\\s+in\\s+", msg:"Percorre a lista com for."},
+        {re:"if\\s+", msg:"Compara para atualizar o maior."},
+        {re:"return\\s+maior", msg:"Devolve maior."}
+      ], hint:"for v in valores: if v > maior: maior = v"}
+    ],
+    quiz: {
+      q: "O que devolve a expressão [10, 20, 30, 40][1:3]?",
+      options: ["[20, 30]", "[10, 20, 30]", "[20, 30, 40]", "[10, 20]"],
+      answer: 0,
+      explain: "O slicing [1:3] começa no índice 1 (20) e pára antes do índice 3, devolvendo [20, 30]."
+    }
+  },
+  {
+    id: "py-dicts-sets",
+    module: "Dados",
+    title: "Dicionários, conjuntos e strings",
+    level: "médio",
+    minutes: 34,
+    exam: true,
+    summary: "Pares chave/valor com dict, unicidade com set e manipulação de strings.",
+    body: [
+      {type:"text", html:`
+        <p>Dicionários (<code>dict</code>) associam chaves únicas a valores com acesso médio em <code>O(1)</code>. Conjuntos (<code>set</code>) guardam elementos únicos sem ordem garantida.</p>
+        <ul>
+          <li>Acesso seguro em <code>dict</code>: <code>d.get(chave, 0)</code> evita <code>KeyError</code>.</li>
+          <li>Iterar pares: <code>for chave, valor in d.items():</code>.</li>
+          <li>Conjunto vazio cria-se com <code>set()</code> — porque <code>{}</code> cria um dicionário vazio!</li>
+          <li>Strings são imutáveis: <code>strip()</code>, <code>split()</code>, <code>join()</code>, <code>lower()</code> devolvem novas strings.</li>
+        </ul>`},
+      {type:"code", title:"dicts_sets.py", code:`notas = {"Ana": 16, "Rui": 13, "Mia": 8}
+notas["Leo"] = 15
+
+for nome, nota in notas.items():
+    if nota >= 9.5:
+        print(f"{nome}: {nota}")
+
+palavras = "java python c python".split()
+unicas = set(palavras)
+print(len(unicas))  # 3`},
+      {type:"callout", tone:"warn", html:"Padrão que sai muito em exame: contar frequências com dicionário — <code>contagem[x] = contagem.get(x, 0) + 1</code>."},
+      {type:"exercise", id:"ex-py-dicts", prompt:"Cria um dicionário notas com pelo menos 2 alunos e imprime os nomes com nota >= 10 usando .items().", starter:`notas = {}
+
+# adiciona alunos e percorre com items()
+`, checks:[
+        {re:"notas\\s*=\\s*\\{", msg:"Cria o dicionário notas."},
+        {re:"\\.items\\s*\\(\\s*\\)", msg:"Percorre o dicionário com .items()."},
+        {re:"for\\s+", msg:"Usa um ciclo for."},
+        {re:">=\\s*(10|9\\.5)", msg:"Filtra aprovados por nota."}
+      ], hint:"notas = {\"Ana\": 16, \"Rui\": 8}; for nome, nota in notas.items(): if nota >= 10: print(nome)"}
+    ],
+    quiz: {
+      q: "O que cria a expressão vazia {} em Python?",
+      options: ["Um dicionário vazio.", "Um conjunto (set) vazio.", "Uma lista vazia.", "Um tuplo vazio."],
+      answer: 0,
+      explain: "{} cria sempre um dict vazio; para um conjunto vazio tens de escrever set()."
+    }
+  },
+  {
+    id: "py-ficheiros-erros",
+    module: "Robustez",
+    title: "Exceções e ficheiros",
+    level: "médio",
+    minutes: 32,
+    exam: true,
+    summary: "try/except/finally, raise e leitura/escrita segura com with open().",
+    body: [
+      {type:"text", html:`
+        <p>Em Python, erros em tempo de execução são tratados com <code>try</code>/<code>except</code> e ficheiros devem ser sempre abertos com o gestor de contexto <code>with</code>.</p>
+        <ul>
+          <li><code>try</code>: código que pode falhar.</li>
+          <li><code>except ValueError as e</code>: captura um erro específico.</li>
+          <li><code>raise ValueError("...")</code>: lança uma exceção manualmente.</li>
+          <li><code>with open("dados.txt", "r", encoding="utf-8") as f:</code> fecha o ficheiro automaticamente mesmo em caso de erro.</li>
+        </ul>`},
+      {type:"code", title:"ficheiros.py", code:`def dividir(a, b):
+    if b == 0:
+        raise ValueError("Divisor não pode ser zero")
+    return a / b
+
+try:
+    with open("dados.txt", "r", encoding="utf-8") as f:
+        for linha in f:
+            print(linha.strip())
+except FileNotFoundError:
+    print("Ficheiro não encontrado.")`},
+      {type:"table", rows:[
+        ['"r"', "Leitura (dá erro se o ficheiro não existir)."],
+        ['"w"', "Escrita (cria ou substitui o ficheiro existente)."],
+        ['"a"', "Acrescentar no fim (append)."],
+        ["with open(...)", "Garante fecho automático do ficheiro."],
+        ["raise", "Lança uma exceção quando os dados são inválidos."]
+      ]},
+      {type:"exercise", id:"ex-py-erros", prompt:"Cria uma função validar_idade(idade) que lança ValueError se idade for menor que 0.", starter:`def validar_idade(idade):
+    # valida aqui
+    pass`, checks:[
+        {re:"def\\s+validar_idade\\s*\\(\\s*idade\\s*\\)", msg:"Define def validar_idade(idade):."},
+        {re:"idade\\s*<\\s*0", msg:"Testa se idade < 0."},
+        {re:"raise\\s+ValueError", msg:"Lança ValueError."}
+      ], hint:"if idade < 0: raise ValueError(\"Idade inválida\")"}
+    ],
+    quiz: {
+      q: "Qual é a principal vantagem de abrir ficheiros com with open(...) as f:?",
+      options: ["Fecha o ficheiro automaticamente ao sair do bloco, mesmo com erro.", "Torna o ficheiro só de leitura.", "Evita precisar de encoding.", "Carrega o ficheiro duas vezes mais depressa."],
+      answer: 0,
+      explain: "O gestor de contexto with chama automaticamente f.close() no fim do bloco."
+    }
+  },
+  {
+    id: "py-poo",
+    module: "POO",
+    title: "Classes, objetos e herança",
+    level: "médio",
+    minutes: 34,
+    exam: true,
+    summary: "class, __init__, self, __str__, propriedades e herança com super().",
+    body: [
+      {type:"text", html:`
+        <p>Em Python, todos os métodos de instância recebem <code>self</code> como primeiro parâmetro explícito, e o construtor chama-se <code>__init__</code>.</p>
+        <ul>
+          <li><code>self.atributo</code> guarda o estado da instância.</li>
+          <li><code>__str__(self)</code> define a representação textual usada por <code>print()</code>.</li>
+          <li>Convenção de encapsulamento: prefixo <code>_atributo</code> para uso interno.</li>
+          <li>Herança: <code>class AlunoBolseiro(Aluno):</code> e <code>super().__init__(...)</code>.</li>
+        </ul>`},
+      {type:"code", title:"aluno.py", code:`class Aluno:
+    def __init__(self, nome, media):
+        self.nome = nome
+        self.media = media
+
+    def aprovado(self):
+        return self.media >= 9.5
+
+    def __str__(self):
+        return f"{self.nome} ({self.media})"
+
+a = Aluno("Sofia", 15.5)
+print(a, "-> aprovado:", a.aprovado())`},
+      {type:"exercise", id:"ex-py-poo", prompt:"Cria uma classe ContaBancaria com __init__(self, saldo=0) e método depositar(self, valor) que só aceita valor > 0.", starter:`class ContaBancaria:
+    def __init__(self, saldo=0):
+        pass
+
+    def depositar(self, valor):
+        pass`, checks:[
+        {re:"class\\s+ContaBancaria", msg:"Define a classe ContaBancaria."},
+        {re:"def\\s+__init__\\s*\\(\\s*self", msg:"Implementa __init__ com self."},
+        {re:"self\\._?saldo\\s*=", msg:"Guarda o saldo em self.saldo."},
+        {re:"def\\s+depositar\\s*\\(\\s*self\\s*,\\s*valor\\s*\\)", msg:"Cria depositar(self, valor)."},
+        {re:"valor\\s*>\\s*0", msg:"Valida se valor > 0."}
+      ], hint:"No __init__: self.saldo = saldo. No depositar: if valor > 0: self.saldo += valor"}
+    ],
+    quiz: {
+      q: "Para que serve o parâmetro self nos métodos de uma classe Python?",
+      options: ["Referencia a própria instância do objeto.", "Define um método estático.", "Importa módulos automaticamente.", "Torna a classe abstrata."],
+      answer: 0,
+      explain: "self equivale ao this de Java, representando o objeto sobre o qual o método é chamado."
+    }
+  },
+  {
+    id: "py-modulos-funcional",
+    module: "Python moderno",
+    title: "Comprehensions, lambdas e módulos",
+    level: "avançado",
+    minutes: 30,
+    exam: false,
+    summary: "List/dict comprehensions, lambda, sorted com key=, zip e imports.",
+    body: [
+      {type:"text", html:`
+        <p>List comprehensions permitem construir listas de forma concisa e legível numa só linha, substituindo muitos ciclos simples com <code>append</code>.</p>
+        <ul>
+          <li>List comprehension: <code>[x * x for x in nums if x % 2 == 0]</code>.</li>
+          <li><code>lambda</code>: função anónima curta, muito usada em <code>sorted(lista, key=lambda a: a.media)</code>.</li>
+          <li><code>zip(a, b)</code> percorre duas sequências em paralelo.</li>
+          <li>Módulos padrão úteis: <code>math</code>, <code>random</code>, <code>csv</code>, <code>json</code>, <code>pathlib</code>.</li>
+        </ul>`},
+      {type:"code", title:"comprehensions.py", code:`import math
+
+nums = [1, 2, 3, 4, 5, 6]
+pares_quad = [n ** 2 for n in nums if n % 2 == 0]
+
+alunos = [("Ana", 16), ("Rui", 12), ("Mia", 18)]
+por_nota = sorted(alunos, key=lambda x: x[1], reverse=True)
+
+print(pares_quad, por_nota[0], math.sqrt(16))`},
+      {type:"exercise", id:"ex-py-comp", prompt:"Usa uma list comprehension para obter os quadrados dos números pares de nums.", starter:`nums = [1, 2, 3, 4, 5, 6]
+resultado = []`, checks:[
+        {re:"\\[.*for\\s+\\w+\\s+in\\s+nums.*if\\s+.*%\\s*2\\s*==\\s*0.*\\]", msg:"Usa uma list comprehension com for ... in nums e if ... % 2 == 0."},
+        {re:"\\*\\s*\\*\\s*2|\\*\\s*\\w+", msg:"Eleva cada número par ao quadrado."}
+      ], hint:"resultado = [n ** 2 for n in nums if n % 2 == 0]"}
+    ],
+    quiz: {
+      q: "O que produz [x * 2 for x in range(3)]?",
+      options: ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]", "[1, 2, 4]"],
+      answer: 0,
+      explain: "range(3) gera 0, 1 e 2; multiplicados por 2 dão [0, 2, 4]."
+    }
+  },
+  {
+    id: "py-exame",
+    module: "Preparação",
+    title: "Treino de exame e padrões em Python",
+    level: "avançado",
+    minutes: 45,
+    exam: true,
+    summary: "Padrões clássicos de exame: agregações, dicionários de frequências, ficheiros e validação.",
+    body: [
+      {type:"text", html:`
+        <p>Nos exames de Python avalia-se sobretudo clareza algorítmica, escolha correta de estruturas de dados e atenção a casos limite (listas vazias, chaves em falta, conversão de tipos).</p>
+        <ol>
+          <li><strong>Listas vazias:</strong> testa <code>if not lista:</code> antes de aceder a <code>lista[0]</code> ou dividir por <code>len(lista)</code>.</li>
+          <li><strong>Dicionários:</strong> usa <code>.get()</code> e <code>.items()</code> para evitar <code>KeyError</code>.</li>
+          <li><strong>Strings e ficheiros:</strong> limpa quebras de linha com <code>.strip()</code> antes de <code>.split()</code>.</li>
+          <li><strong>Funções puras:</strong> usa <code>return</code> e evita alterar listas recebidas por parâmetro sem necessidade.</li>
+        </ol>`},
+      {type:"callout", tone:"good", html:"Checklist mental antes de entregar: dois pontos <code>:</code> após <code>if/for/def</code>, indentação alinhada, <code>return</code> fora do ciclo quando acumulas resultados."},
+      {type:"code", title:"exame_python.py", code:`def contar_frequencias(texto):
+    freq = {}
+    for palavra in texto.lower().split():
+        freq[palavra] = freq.get(palavra, 0) + 1
+    return freq
+
+def melhor_aluno(turma):
+    if not turma:
+        return None
+    return max(turma, key=lambda a: a["media"])
+
+dados = [{"nome": "Ana", "media": 16.5}, {"nome": "Rui", "media": 11.0}]
+print(melhor_aluno(dados))`},
+      {type:"exercise", id:"ex-py-exame", prompt:"Implementa contar_aprovados(notas) que devolve quantas notas na lista são >= 9.5.", starter:`def contar_aprovados(notas):
+    total = 0
+    # completa aqui
+    return total`, checks:[
+        {re:"def\\s+contar_aprovados\\s*\\(\\s*notas\\s*\\)", msg:"Define def contar_aprovados(notas):."},
+        {re:"for\\s+\\w+\\s+in\\s+notas", msg:"Percorre a lista notas."},
+        {re:">=\\s*9\\.5", msg:"Verifica nota >= 9.5."},
+        {re:"return", msg:"Devolve o total de aprovados."}
+      ], hint:"for n in notas: if n >= 9.5: total += 1"}
+    ],
+    quiz: {
+      q: "O que acontece se dividires a soma por len(notas) quando notas está vazia?",
+      options: ["Lança ZeroDivisionError.", "Devolve 0.", "Devolve None.", "Devolve NaN."],
+      answer: 0,
+      explain: "Dividir por 0 em Python gera ZeroDivisionError; verifica sempre se a lista não está vazia."
+    }
+  }
+];
+
+const pythonChecklist = [
+  "Sei executar scripts Python e usar indentação consistente (4 espaços).",
+  "Domino tipos base, f-strings, // vs / e conversões de input().",
+  "Consigo escrever if/elif/else, for com range() e while sem erros de limites.",
+  "Sei definir funções com def, parâmetros por omissão e return.",
+  "Domino listas, tuplos, índices negativos e slicing [inicio:fim:passo].",
+  "Sei usar dicionários (.get(), .items()), conjuntos (set) e métodos de str.",
+  "Consigo ler e escrever ficheiros com with open() e tratar exceções.",
+  "Sei criar classes com __init__, self, __str__ e herança.",
+  "Consigo escrever list comprehensions e ordenar com lambda key=.",
+  "Consigo resolver um exercício de exame tratando listas vazias e casos limite."
+];
+
+const pythonFlashcards = [
+  ["Qual a diferença entre / e // em Python?", "/ faz divisão real (float); // faz divisão inteira."],
+  ["O que devolve input()?", "Devolve sempre uma str (texto), mesmo que o utilizador escreva números."],
+  ["Como criar um conjunto (set) vazio?", "Com set(). Escrever {} cria um dicionário vazio."],
+  ["Qual a diferença entre lista.sort() e sorted(lista)?", "sort() altera a lista original e devolve None; sorted() devolve uma nova lista."],
+  ["O que faz lista[::-1]?", "Devolve uma nova lista com os elementos invertidos."],
+  ["Porque usar with open(...) as f:?", "Porque fecha automaticamente o ficheiro ao sair do bloco, mesmo se houver erro."],
+  ["Para que serve self numa classe Python?", "Referencia a instância atual do objeto (semelhante a this em Java)."],
+  ["Como evitar KeyError ao ler um dicionário?", "Usando d.get(chave, valor_padrao) em vez de d[chave]."]
+];
+
+const cLessons = [
+  {
+    id: "c-plano",
+    module: "Começar bem",
+    title: "Como estudar C e compilar",
+    level: "base",
+    minutes: 14,
+    exam: true,
+    summary: "Compilação com gcc, avisos obrigatórios, #include, main() e mentalidade de baixo nível.",
+    body: [
+      {type:"text", html:`
+        <p>C é uma linguagem compilada próxima do hardware: dá controlo total sobre memória e desempenho, mas não te protege de erros de índices ou ponteiros inválidos.</p>
+        <ul>
+          <li><strong>Compilar sempre com avisos:</strong> <code>gcc -Wall -Wextra -std=c11 main.c -o main</code>.</li>
+          <li><strong>Executar:</strong> <code>./main</code> (Linux/macOS) ou <code>.\\main.exe</code> (Windows).</li>
+          <li><strong>Cabeçalhos:</strong> <code>#include &lt;stdio.h&gt;</code> traz <code>printf</code> e <code>scanf</code>.</li>
+          <li><strong>Ponto de entrada:</strong> <code>int main(void)</code> termina com <code>return 0;</code> quando tudo corre bem.</li>
+        </ul>`},
+      {type:"callout", tone:"good", html:"Ativa sempre <code>-Wall -Wextra</code> no compilador. A maioria dos bugs clássicos em C aparece logo como aviso antes sequer de correres o programa."},
+      {type:"code", title:"main.c", code:`#include <stdio.h>
+
+int main(void) {
+    printf("Olá, C!\\n");
+    return 0;
+}`},
+      {type:"table", rows:[
+        ["gcc", "Compilador que transforma código C em executável nativo."],
+        ["-Wall -Wextra", "Flags essenciais para mostrar avisos de potenciais bugs."],
+        ["#include <stdio.h>", "Diretiva do pré-processador para entrada/saída padrão."],
+        ["return 0;", "Indica ao sistema operativo que o programa terminou sem erros."],
+        ["Undefined Behavior", "Comportamento imprevisível (ex: ler fora de um array)."]
+      ]},
+      {type:"exercise", id:"ex-c-plano", prompt:"Escreve um programa C completo com #include <stdio.h> e main que imprime o teu nome com printf.", starter:`#include <stdio.h>
+
+int main(void) {
+    // escreve aqui
+    return 0;
+}`, checks:[
+        {re:"#include\\s*<stdio\\.h>", msg:"Inclui #include <stdio.h>."},
+        {re:"int\\s+main\\s*\\(", msg:"Define int main(...)."},
+        {re:"printf\\s*\\(", msg:"Usa printf para imprimir."},
+        {re:"return\\s+0\\s*;", msg:"Termina o main com return 0;."}
+      ], hint:"Dentro do main escreve printf(\"Olá!\\n\");"}
+    ],
+    quiz: {
+      q: "Para que servem as flags -Wall -Wextra ao compilar com gcc?",
+      options: ["Ativam avisos detalhados que ajudam a detetar erros comuns.", "Aceleram automaticamente a execução do programa.", "Incluem todas as bibliotecas do C.", "Corrigem erros de sintaxe automaticamente."],
+      answer: 0,
+      explain: "-Wall e -Wextra pedem ao compilador que avise sobre variáveis não usadas, comparações suspeitas, formatos errados em printf/scanf, etc."
+    }
+  },
+  {
+    id: "c-tipos",
+    module: "Fundamentos",
+    title: "Tipos, variáveis, printf e scanf",
+    level: "base",
+    minutes: 24,
+    exam: true,
+    summary: "int, double, char, sizeof, especificadores de formato e o operador & no scanf.",
+    body: [
+      {type:"text", html:`
+        <p>Em C, cada variável ocupa um número fixo de bytes em memória e <strong>não é inicializada automaticamente</strong> quando é local — tem lixo de memória até lhe atribuíres um valor.</p>
+        <ul>
+          <li>Tipos principais: <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, <code>char</code>.</li>
+          <li><code>sizeof(tipo)</code> devolve o tamanho em bytes (tipo <code>size_t</code>, impresso com <code>%zu</code>).</li>
+          <li><code>scanf</code> precisa do <strong>endereço</strong> da variável (<code>&amp;x</code>) para poder gravar o valor lido.</li>
+          <li>Em <code>scanf</code>, usa <code>%lf</code> para <code>double</code>; em <code>printf</code>, <code>%f</code> serve para <code>float</code> e <code>double</code>.</li>
+        </ul>`},
+      {type:"code", title:"tipos.c", code:`#include <stdio.h>
+
+int main(void) {
+    int idade = 20;
+    double n1 = 14.0, n2 = 17.0;
+    double media = (n1 + n2) / 2.0;
+    char escalao = 'A';
+
+    printf("Idade: %d | Média: %.2f | Escalão: %c\\n", idade, media, escalao);
+    printf("Bytes de int: %zu\\n", sizeof(int));
+    return 0;
+}`},
+      {type:"callout", tone:"warn", html:"Erro clássico em exame: esquecer o <code>&amp;</code> em <code>scanf(\"%d\", &amp;n)</code> causa falha de segmentação (Segmentation Fault)."},
+      {type:"table", rows:[
+        ["%d", "int em printf e scanf."],
+        ["%f / %lf", "double em printf (%f) e em scanf (%lf)."],
+        ["%c", "Um único caráter (char)."],
+        ["%s", "String (não leva & no scanf porque o array já decai para ponteiro)."],
+        ["%zu", "size_t (resultado de sizeof e strlen)."]
+      ]},
+      {type:"exercise", id:"ex-c-tipos", prompt:"Declara dois double (nota1 e nota2), calcula a média e imprime-a com printf.", starter:`#include <stdio.h>
+
+int main(void) {
+    double nota1 = 12.5;
+    double nota2 = 15.5;
+
+    // calcula a media e imprime
+    return 0;
+}`, checks:[
+        {re:"double\\s+nota1", msg:"Declara nota1 como double."},
+        {re:"double\\s+nota2", msg:"Declara nota2 como double."},
+        {re:"media\\s*=\\s*\\(?\\s*nota1\\s*\\+\\s*nota2", msg:"Calcula a média a partir de nota1 e nota2."},
+        {re:"printf\\s*\\(", msg:"Imprime com printf."}
+      ], hint:"double media = (nota1 + nota2) / 2.0; printf(\"%.2f\\n\", media);"}
+    ],
+    quiz: {
+      q: "Que especificador deve ser usado em scanf para ler uma variável do tipo double?",
+      options: ["%lf", "%d", "%c", "%s"],
+      answer: 0,
+      explain: "Em scanf, %f lê float e %lf lê double."
+    }
+  },
+  {
+    id: "c-controlo",
+    module: "Fundamentos",
+    title: "If, switch e ciclos",
+    level: "base",
+    minutes: 24,
+    exam: true,
+    summary: "Condições booleanas em C (0 vs != 0), switch com break e ciclos for/while/do-while.",
+    body: [
+      {type:"text", html:`
+        <p>Em C, qualquer expressão com valor <code>0</code> é falsa e qualquer valor diferente de <code>0</code> é verdadeiro (podes incluir <code>&lt;stdbool.h&gt;</code> para usar <code>bool</code>, <code>true</code> e <code>false</code>).</p>
+        <ul>
+          <li><code>if (x = 5)</code> atribui 5 e é sempre verdadeiro — usa sempre <code>==</code> para comparar!</li>
+          <li>No <code>switch</code>, esquece um <code>break;</code> e a execução continua pelo <code>case</code> seguinte (fall-through).</li>
+          <li><code>for</code>, <code>while</code> e <code>do { ... } while (...);</code> funcionam de forma idêntica a Java.</li>
+        </ul>`},
+      {type:"code", title:"ciclos.c", code:`#include <stdio.h>
+
+int main(void) {
+    int soma = 0;
+    for (int i = 1; i <= 10; i++) {
+        if (i % 2 == 0) {
+            soma += i;
+        }
+    }
+    printf("Soma pares: %d\\n", soma);
+    return 0;
+}`},
+      {type:"callout", tone:"warn", html:"Atenção ao <code>do { ... } while (cond);</code>: leva sempre ponto e vírgula <code>;</code> no final."},
+      {type:"exercise", id:"ex-c-controlo", prompt:"Escreve um ciclo for em C que soma todos os números pares de 1 a 100.", starter:`#include <stdio.h>
+
+int main(void) {
+    int soma = 0;
+
+    // ciclo aqui
+
+    printf("%d\\n", soma);
+    return 0;
+}`, checks:[
+        {re:"for\\s*\\(", msg:"Usa um ciclo for."},
+        {re:"%\\s*2\\s*==\\s*0", msg:"Testa pares com % 2 == 0."},
+        {re:"soma\\s*(\\+=|=)", msg:"Atualiza soma."}
+      ], hint:"for (int i = 1; i <= 100; i++) { if (i % 2 == 0) soma += i; }"}
+    ],
+    quiz: {
+      q: "Em C, que valor inteiro representa falso numa condição if?",
+      options: ["0", "1", "-1", "Qualquer número negativo"],
+      answer: 0,
+      explain: "Em C, apenas 0 é falso; qualquer valor diferente de zero (incluindo negativos) é avaliado como verdadeiro."
+    }
+  },
+  {
+    id: "c-funcoes",
+    module: "Fundamentos",
+    title: "Funções e protótipos",
+    level: "base",
+    minutes: 24,
+    exam: true,
+    summary: "Protótipos antes de main, passagem por valor, void e modularidade.",
+    body: [
+      {type:"text", html:`
+        <p>O compilador lê o ficheiro C de cima para baixo: se chamares uma função em <code>main</code> que só é definida depois, tens de declarar o <strong>protótipo</strong> no topo.</p>
+        <ul>
+          <li><strong>Protótipo:</strong> <code>int maior(int a, int b);</code> antes de <code>main</code>.</li>
+          <li><strong>Passagem por valor:</strong> C copia os argumentos; alterar o parâmetro não altera a variável original (a menos que passes um ponteiro).</li>
+          <li><code>void</code> indica que a função não devolve valor ou não recebe parâmetros (<code>int main(void)</code>).</li>
+        </ul>`},
+      {type:"code", title:"funcoes.c", code:`#include <stdio.h>
+
+double media(double a, double b);
+
+int main(void) {
+    printf("Média: %.2f\\n", media(12.0, 15.0));
+    return 0;
+}
+
+double media(double a, double b) {
+    return (a + b) / 2.0;
+}`},
+      {type:"exercise", id:"ex-c-funcoes", prompt:"Implementa uma função int maior(int a, int b) que devolve o maior dos dois inteiros.", starter:`#include <stdio.h>
+
+int maior(int a, int b) {
+    // completa
+}
+
+int main(void) {
+    printf("%d\\n", maior(5, 9));
+    return 0;
+}`, checks:[
+        {re:"int\\s+maior\\s*\\(\\s*int\\s+a\\s*,\\s*int\\s+b\\s*\\)", msg:"Define int maior(int a, int b)."},
+        {re:"return", msg:"Usa return para devolver o resultado."},
+        {re:"if|\\?", msg:"Compara a e b com if ou operador ternário."}
+      ], hint:"return (a > b) ? a : b;"}
+    ],
+    quiz: {
+      q: "Porque é necessário declarar protótipos de funções antes de main em C?",
+      options: ["Para o compilador conhecer o tipo de retorno e os parâmetros antes da chamada.", "Para a função correr mais depressa.", "Para poder usar variáveis globais.", "Porque C não permite mais do que uma função por ficheiro."],
+      answer: 0,
+      explain: "O protótipo informa o compilador da assinatura da função quando a sua definição aparece mais abaixo ou noutro ficheiro."
+    }
+  },
+  {
+    id: "c-arrays-strings",
+    module: "Dados",
+    title: "Arrays e strings ('\\0')",
+    level: "médio",
+    minutes: 34,
+    exam: true,
+    summary: "Arrays sem .length, passagem de tamanho, terminador nulo '\\0' e <string.h>.",
+    body: [
+      {type:"text", html:`
+        <p>Em C, os arrays <strong>não sabem o próprio tamanho</strong> quando são passados a uma função — tens sempre de passar o número de elementos <code>int n</code> como parâmetro extra. Strings são arrays de <code>char</code> terminados por <code>'\\0'</code>.</p>
+        <ul>
+          <li><code>char nome[10]</code> guarda no máximo <strong>9 carateres</strong> úteis + <code>'\\0'</code>.</li>
+          <li>Comparar strings: usa <code>strcmp(a, b) == 0</code> (nunca <code>a == b</code>).</li>
+          <li>Copiar strings: usa <code>strcpy</code> / <code>strncpy</code> (nunca <code>dest = orig</code>).</li>
+          <li><code>strlen(s)</code> conta carateres até ao <code>'\\0'</code> (não inclui o <code>'\\0'</code>).</li>
+        </ul>`},
+      {type:"code", title:"strings.c", code:`#include <stdio.h>
+#include <string.h>
+
+int soma_array(const int v[], int n) {
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        total += v[i];
+    }
+    return total;
+}
+
+int main(void) {
+    char a[] = "JavaDex";
+    char b[] = "JavaDex";
+    int notas[] = {12, 15, 18};
+
+    if (strcmp(a, b) == 0) {
+        printf("Iguais! Comprimento: %zu\\n", strlen(a));
+    }
+    printf("Soma: %d\\n", soma_array(notas, 3));
+    return 0;
+}`},
+      {type:"table", rows:[
+        ["'\\0'", "Terminador nulo que marca o fim de uma string em C."],
+        ["strlen(s)", "Número de carateres antes de '\\0'."],
+        ["strcmp(a, b)", "Devolve 0 se as strings forem iguais."],
+        ["strcpy(dst, src)", "Copia string (garante espaço suficiente em dst)."],
+        ["const int v[], int n", "Assinatura padrão para passar arrays a funções."]
+      ]},
+      {type:"exercise", id:"ex-c-arrays", prompt:"Implementa int maior(const int v[], int n) que devolve o maior elemento de um array.", starter:`int maior(const int v[], int n) {
+    int m = v[0];
+    // percorre o array
+
+    return m;
+}`, checks:[
+        {re:"int\\s+maior\\s*\\(", msg:"Define a função int maior(...)."},
+        {re:"v\\[0\\]", msg:"Inicializa com v[0]."},
+        {re:"for\\s*\\(", msg:"Percorre com um ciclo for."},
+        {re:"if\\s*\\(", msg:"Compara cada elemento com m."},
+        {re:"return\\s+m", msg:"Devolve m."}
+      ], hint:"for (int i = 1; i < n; i++) { if (v[i] > m) m = v[i]; }"}
+    ],
+    quiz: {
+      q: "O que devolve strcmp(\"abc\", \"abc\") em C?",
+      options: ["0", "1", "true", "3"],
+      answer: 0,
+      explain: "strcmp devolve 0 quando as duas strings têm conteúdo idêntico."
+    }
+  },
+  {
+    id: "c-ponteiros",
+    module: "Memória",
+    title: "Ponteiros e endereços",
+    level: "médio",
+    minutes: 38,
+    exam: true,
+    summary: "Operadores & e *, NULL, alterar variáveis por endereço e relação com arrays.",
+    body: [
+      {type:"text", html:`
+        <p>Um <strong>ponteiro</strong> é uma variável que guarda o endereço de memória de outra variável. É o coração de C e o tema que mais distingue notas em exame.</p>
+        <ul>
+          <li><code>&amp;x</code> obtém o endereço de <code>x</code>.</li>
+          <li><code>int *p = &amp;x;</code> declara um ponteiro para <code>int</code> a apontar para <code>x</code>.</li>
+          <li><code>*p = 20;</code> desreferencia o ponteiro e altera diretamente o valor de <code>x</code>.</li>
+          <li>Inicializa ponteiros sem alvo a <code>NULL</code> e verifica sempre antes de desreferenciar.</li>
+        </ul>`},
+      {type:"code", title:"ponteiros.c", code:`#include <stdio.h>
+
+void trocar(int *a, int *b) {
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+int main(void) {
+    int x = 10, y = 25;
+    trocar(&x, &y);
+    printf("x=%d, y=%d\\n", x, y); // x=25, y=10
+    return 0;
+}`},
+      {type:"callout", tone:"warn", html:"Desreferenciar um ponteiro <code>NULL</code> ou não inicializado provoca <strong>Segmentation Fault</strong>. Confirma sempre de onde vem o endereço."},
+      {type:"exercise", id:"ex-c-ponteiros", prompt:"Implementa void trocar(int *a, int *b) que troca os valores apontados por a e b.", starter:`void trocar(int *a, int *b) {
+    // usa uma variável temporária
+}`, checks:[
+        {re:"void\\s+trocar\\s*\\(\\s*int\\s*\\*\\s*a\\s*,\\s*int\\s*\\*\\s*b\\s*\\)", msg:"Assinatura: void trocar(int *a, int *b)."},
+        {re:"\\*a", msg:"Acede ao valor apontado por a com *a."},
+        {re:"\\*b", msg:"Acede ao valor apontado por b com *b."}
+      ], hint:"int tmp = *a; *a = *b; *b = tmp;"}
+    ],
+    quiz: {
+      q: "Se int x = 5; int *p = &x;, o que altera o valor de x para 12?",
+      options: ["*p = 12;", "p = 12;", "&p = 12;", "x = &p;"],
+      answer: 0,
+      explain: "*p acede ao conteúdo no endereço apontado por p, modificando diretamente x."
+    }
+  },
+  {
+    id: "c-memoria",
+    module: "Memória",
+    title: "Memória dinâmica: malloc e free",
+    level: "avançado",
+    minutes: 40,
+    exam: true,
+    summary: "Heap vs stack, malloc, calloc, realloc, verificação de NULL e prevenção de memory leaks.",
+    body: [
+      {type:"text", html:`
+        <p>Quando o tamanho dos dados só é conhecido em tempo de execução, alocamos memória na <strong>heap</strong> usando funções de <code>&lt;stdlib.h&gt;</code> — e somos responsáveis por libertá-la.</p>
+        <ul>
+          <li><code>int *v = malloc(n * sizeof(int));</code> aloca <code>n</code> inteiros (conteúdo não inicializado).</li>
+          <li><code>calloc(n, sizeof(int))</code> aloca e inicializa tudo a zeros.</li>
+          <li>Testa sempre <code>if (v == NULL)</code> logo após alocar.</li>
+          <li>Por cada <code>malloc</code>/<code>calloc</code>, tem de existir exatamente um <code>free(v);</code> (depois faz <code>v = NULL;</code>).</li>
+        </ul>`},
+      {type:"code", title:"memoria.c", code:`#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n = 5;
+    int *v = malloc(n * sizeof(int));
+    if (v == NULL) {
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        v[i] = (i + 1) * 10;
+    }
+
+    printf("Último: %d\\n", v[n - 1]);
+    free(v);
+    v = NULL;
+    return 0;
+}`},
+      {type:"table", rows:[
+        ["Stack", "Memória automática de variáveis locais; rápida mas limitada."],
+        ["Heap", "Memória dinâmica gerida manualmente com malloc/free."],
+        ["Memory leak", "Alocar memória e perder a referência sem chamar free."],
+        ["Dangling pointer", "Ponteiro que continua a apontar para memória já libertada."],
+        ["valgrind", "Ferramenta essencial em Linux para detetar leaks e acessos inválidos."]
+      ]},
+      {type:"exercise", id:"ex-c-memoria", prompt:"Aloca dinamicamente um array de n inteiros com malloc, verifica se é NULL e liberta-o no fim com free.", starter:`#include <stdlib.h>
+
+int *criar_array(int n) {
+    int *v = NULL;
+    // aloca e testa NULL
+    return v;
+}`, checks:[
+        {re:"malloc\\s*\\(", msg:"Usa malloc(...) para alocar memória."},
+        {re:"sizeof\\s*\\(", msg:"Calcula os bytes com sizeof(...)."},
+        {re:"==\\s*NULL|!\\s*v", msg:"Verifica se a alocação devolveu NULL."}
+      ], hint:"int *v = malloc(n * sizeof(int)); if (v == NULL) return NULL;"}
+    ],
+    quiz: {
+      q: "Qual é a diferença principal entre malloc e calloc?",
+      options: ["calloc inicializa todos os bytes alocados a zero; malloc deixa lixo de memória.", "malloc não precisa de free.", "calloc só funciona para strings.", "malloc aloca na stack."],
+      answer: 0,
+      explain: "calloc(n, tamanho) inicializa a memória a zero, enquanto malloc(bytes) não inicializa."
+    }
+  },
+  {
+    id: "c-structs",
+    module: "Estruturas",
+    title: "Structs, typedef e operador ->",
+    level: "médio",
+    minutes: 32,
+    exam: true,
+    summary: "Agrupar campos em registos, typedef struct, acesso por . e por ponteiro (->).",
+    body: [
+      {type:"text", html:`
+        <p>Em C não existem classes; agrupamos dados relacionados com <code>struct</code>. Com <code>typedef</code>, evitamos escrever <code>struct</code> em todo o lado.</p>
+        <ul>
+          <li>Acesso direto numa variável struct: <code>a.media</code>.</li>
+          <li>Acesso através de ponteiro para struct: <code>p-&gt;media</code> (equivalente a <code>(*p).media</code>).</li>
+          <li>Passar ponteiro <code>const Aluno *a</code> evita copiar a estrutura inteira em memória.</li>
+        </ul>`},
+      {type:"code", title:"structs.c", code:`#include <stdio.h>
+
+typedef struct {
+    char nome[50];
+    double media;
+} Aluno;
+
+int aprovado(const Aluno *a) {
+    return a->media >= 9.5;
+}
+
+int main(void) {
+    Aluno a1 = {"Rita", 15.2};
+    printf("%s aprovado? %d\\n", a1.nome, aprovado(&a1));
+    return 0;
+}`},
+      {type:"exercise", id:"ex-c-structs", prompt:"Cria uma função int aprovado(const Aluno *a) que devolve 1 se a->media >= 9.5 e 0 caso contrário.", starter:`typedef struct {
+    char nome[50];
+    double media;
+} Aluno;
+
+int aprovado(const Aluno *a) {
+    // usa a->media
+}`, checks:[
+        {re:"int\\s+aprovado\\s*\\(\\s*const\\s+Aluno\\s*\\*\\s*a\\s*\\)", msg:"Mantém a assinatura int aprovado(const Aluno *a)."},
+        {re:"a->media", msg:"Acede à média através do operador ->."},
+        {re:">=\\s*9\\.5", msg:"Compara com 9.5."},
+        {re:"return", msg:"Devolve o resultado com return."}
+      ], hint:"return a->media >= 9.5;"}
+    ],
+    quiz: {
+      q: "Se p é um ponteiro para uma struct Aluno, como acedes ao campo media?",
+      options: ["p->media", "p.media", "*p.media", "&p->media"],
+      answer: 0,
+      explain: "O operador seta (->) desreferencia o ponteiro e acede ao campo, equivalendo a (*p).media."
+    }
+  },
+  {
+    id: "c-ficheiros",
+    module: "Robustez",
+    title: "Ficheiros e leitura segura",
+    level: "médio",
+    minutes: 30,
+    exam: true,
+    summary: "FILE *, fopen, fclose, fgets, fprintf e verificação obrigatória de NULL.",
+    body: [
+      {type:"text", html:`
+        <p>A manipulação de ficheiros em C usa um ponteiro <code>FILE *</code> de <code>&lt;stdio.h&gt;</code>. Tal como no <code>malloc</code>, tens sempre de validar se <code>fopen</code> devolveu <code>NULL</code> e fechar com <code>fclose</code>.</p>
+        <ul>
+          <li><code>FILE *fp = fopen("dados.txt", "r");</code></li>
+          <li><code>if (fp == NULL) { perror("Erro"); return 1; }</code></li>
+          <li>Para ler linhas de texto com segurança, prefere <code>fgets(buf, sizeof(buf), fp)</code> — nunca uses <code>gets()</code>!</li>
+          <li>Fecha sempre o ficheiro com <code>fclose(fp);</code>.</li>
+        </ul>`},
+      {type:"code", title:"ficheiros.c", code:`#include <stdio.h>
+
+int main(void) {
+    FILE *fp = fopen("notas.txt", "r");
+    if (fp == NULL) {
+        printf("Não foi possível abrir o ficheiro.\\n");
+        return 1;
+    }
+
+    char linha[128];
+    while (fgets(linha, sizeof(linha), fp) != NULL) {
+        printf("%s", linha);
+    }
+
+    fclose(fp);
+    return 0;
+}`},
+      {type:"exercise", id:"ex-c-ficheiros", prompt:"Abre um ficheiro \"saida.txt\" em modo \"w\", testa se fp == NULL, escreve com fprintf e fecha com fclose.", starter:`#include <stdio.h>
+
+int main(void) {
+    FILE *fp = NULL;
+    // abre, verifica NULL, escreve e fecha
+    return 0;
+}`, checks:[
+        {re:"fopen\\s*\\(", msg:"Abre o ficheiro com fopen(...)."},
+        {re:"==\\s*NULL|!\\s*fp", msg:"Verifica se fp é NULL."},
+        {re:"fprintf\\s*\\(", msg:"Escreve no ficheiro com fprintf."},
+        {re:"fclose\\s*\\(\\s*fp\\s*\\)", msg:"Fecha o ficheiro com fclose(fp)."}
+      ], hint:"fp = fopen(\"saida.txt\", \"w\"); if (fp == NULL) return 1; fprintf(fp, \"OK\\n\"); fclose(fp);"}
+    ],
+    quiz: {
+      q: "Porque se deve preferir fgets em vez de gets para ler texto em C?",
+      options: ["Porque fgets limita o número máximo de carateres lidos, evitando buffer overflow.", "Porque fgets não precisa de stdio.h.", "Porque gets só lê números.", "Porque fgets fecha o ficheiro sozinho."],
+      answer: 0,
+      explain: "gets não verifica o tamanho do buffer e foi removida do padrão C11 por ser insegura."
+    }
+  },
+  {
+    id: "c-exame",
+    module: "Preparação",
+    title: "Treino de exame e erros clássicos em C",
+    level: "avançado",
+    minutes: 45,
+    exam: true,
+    summary: "Checklist para provas em papel: ponteiros, memória, terminador nulo e structs.",
+    body: [
+      {type:"text", html:`
+        <p>Em exames de C, pequenos descuidos custam muitos pontos. Antes de entregar, percorre sempre estas verificações mentais:</p>
+        <ol>
+          <li><strong>Inicialização:</strong> todos os acumuladores (<code>int soma = 0;</code>) e ponteiros estão inicializados?</li>
+          <li><strong>Limites de array:</strong> os índices vão de <code>0</code> a <code>n - 1</code> (nunca <code>&lt;= n</code>)?</li>
+          <li><strong>Strings:</strong> deixaste espaço para <code>'\\0'</code> e usaste <code>strcmp(a, b) == 0</code>?</li>
+          <li><strong>Memória e ficheiros:</strong> verificaste <code>== NULL</code> e chamaste <code>free</code> / <code>fclose</code>?</li>
+          <li><strong>Scanf:</strong> colocaste <code>&amp;</code> em inteiros/doubles e <code>%lf</code> para <code>double</code>?</li>
+        </ol>`},
+      {type:"callout", tone:"good", html:"Dica de prova: desenha caixas com endereços e setas para simular ponteiros e structs em papel — elimina 90% dos erros de <code>*</code>, <code>&amp;</code> e <code>-&gt;</code>."},
+      {type:"code", title:"exame_c.c", code:`#include <stdio.h>
+
+typedef struct {
+    char nome[40];
+    double media;
+} Aluno;
+
+int contar_aprovados(const Aluno v[], int n) {
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        if (v[i].media >= 9.5) {
+            total++;
+        }
+    }
+    return total;
+}`},
+      {type:"exercise", id:"ex-c-exame", prompt:"Implementa contar_aprovados(const Aluno v[], int n) que devolve quantos alunos têm media >= 9.5.", starter:`typedef struct {
+    double media;
+} Aluno;
+
+int contar_aprovados(const Aluno v[], int n) {
+    // completa aqui
+}`, checks:[
+        {re:"int\\s+contar_aprovados\\s*\\(", msg:"Define int contar_aprovados(...)."},
+        {re:"int\\s+\\w+\\s*=\\s*0", msg:"Inicializa um contador a 0."},
+        {re:"for\\s*\\(", msg:"Percorre o array com for."},
+        {re:"\\.media\\s*>=\\s*9\\.5", msg:"Testa se v[i].media >= 9.5."},
+        {re:"return", msg:"Devolve o contador."}
+      ], hint:"int total = 0; for (int i = 0; i < n; i++) { if (v[i].media >= 9.5) total++; } return total;"}
+    ],
+    quiz: {
+      q: "O que pode causar um memory leak em C?",
+      options: ["Alocar memória com malloc e não chamar free antes de perder o ponteiro.", "Usar variáveis locais dentro de um ciclo for.", "Declarar um ponteiro como NULL.", "Usar const num parâmetro de função."],
+      answer: 0,
+      explain: "Toda a memória alocada na heap com malloc/calloc/realloc deve ser libertada com free."
+    }
+  }
+];
+
+const cChecklist = [
+  "Sei compilar com gcc -Wall -Wextra -std=c11 e corrigir avisos.",
+  "Domino tipos primitivos, sizeof e especificadores de printf/scanf (%d, %lf, %s, %zu).",
+  "Sei usar & corretamente no scanf e evitar = dentro de condições if.",
+  "Consigo declarar protótipos de funções e perceber passagem por valor.",
+  "Sei passar arrays com o respetivo tamanho e manipular strings com '\\0' e <string.h>.",
+  "Domino ponteiros (&, *, NULL) e sei alterar variáveis através de funções.",
+  "Consigo alocar memória dinâmica (malloc/calloc), testar NULL e libertar com free.",
+  "Sei criar typedef struct e distinguir acesso com . e operador seta (->).",
+  "Consigo ler/escrever ficheiros com fopen, fgets, fprintf e fechar com fclose.",
+  "Consigo simular ponteiros e arrays em papel sem acessos fora de limites."
+];
+
+const cFlashcards = [
+  ["Porque precisa scanf de & nas variáveis int/double?", "Porque scanf precisa do endereço em memória para poder gravar o valor lido."],
+  ["Como terminam todas as strings em C?", "Com o caráter nulo '\\0'."],
+  ["Como comparar duas strings em C?", "Com strcmp(a, b) == 0 (nunca com a == b)."],
+  ["O que faz o operador * num ponteiro?", "Desreferencia o ponteiro, acedendo ao valor guardado nesse endereço."],
+  ["Qual a diferença entre . e -> em structs?", ". acede a campos numa struct direta; -> acede através de um ponteiro para struct."],
+  ["O que deves fazer sempre logo após malloc ou fopen?", "Verificar se o resultado é == NULL antes de usar o ponteiro."],
+  ["O que é um memory leak?", "Memória alocada na heap com malloc/calloc que nunca é libertada com free."],
+  ["Porque não se deve usar gets()?", "Porque não limita o tamanho da entrada e provoca buffer overflow."]
+];
+
+const languages = {
+  java: {
+    id: "java",
+    name: "Java",
+    codeLang: "Java",
+    subtitle: "Guia de estudo de Java",
+    sideTitle: "Percurso Java",
+    searchPlaceholder: "Pesquisar Java: herança, arrays, exceções...",
+    emptySearch: 'Nada encontrado. Experimenta "String", "Map", "POO" ou "exceções".',
+    kicker: "Estudo prático de Java",
+    heroTitle: "O essencial para aprender Java",
+    heroDesc: "Este site junta teoria direta, exemplos pequenos, armadilhas de exame, exercícios validados no browser, quizzes e uma checklist. A ideia é estudares quase tudo aqui e depois praticares em IDE.",
+    examLessonId: "exame",
+    codeSectionTitle: "Exemplo em Java",
+    phases: [
+      ["01", "Base da linguagem", "Começa por sintaxe, tipos, condições, ciclos e métodos."],
+      ["02", "Dados e algoritmos", "Treina arrays, Strings, percursos, pesquisas e acumuladores."],
+      ["03", "POO a sério", "Consolida classes, objetos, encapsulamento, herança e interfaces."],
+      ["04", "Exame", "Resolve exercícios completos, revê erros e treina no papel."]
+    ],
+    howto: [
+      "Faz as lições pela ordem. Se já souberes um tópico, faz o quiz e o exercício.",
+      "Quando errares, escreve uma nota curta: regra, exemplo e erro que cometeste.",
+      'No fim, abre "Treino de exame" e resolve sem copiar.',
+      "Na IDE, cria um ficheiro pequeno por tópico e compila mesmo."
+    ],
+    lessons: lessons,
+    checklist: checklist,
+    flashcards: flashcards,
+    stateKey: "javadex-state",
+    flashKey: "javadex-flash",
+    notesKey: "javadex-notes",
+    defaultView: lessons[0].id
+  },
+  python: {
+    id: "python",
+    name: "Python",
+    codeLang: "Python",
+    subtitle: "Guia de estudo de Python",
+    sideTitle: "Percurso Python",
+    searchPlaceholder: "Pesquisar Python: listas, dicts, ficheiros...",
+    emptySearch: 'Nada encontrado. Experimenta "listas", "dict", "POO" ou "ficheiros".',
+    kicker: "Estudo prático de Python",
+    heroTitle: "O essencial para aprender Python",
+    heroDesc: "Teoria direta, exemplos curtos, armadilhas típicas de exame, exercícios validados no browser, quizzes e checklist adaptados para dominares Python rapidamente.",
+    examLessonId: "py-exame",
+    codeSectionTitle: "Exemplo em Python",
+    phases: [
+      ["01", "Base de Python", "Domina indentação, tipos dinâmicos, ciclos com range e funções."],
+      ["02", "Estruturas de dados", "Treina listas, slicing, tuplos, dicionários, conjuntos e strings."],
+      ["03", "Robustez e POO", "Consolida ficheiros com with, exceções, classes e comprehensions."],
+      ["04", "Exame", "Resolve padrões de exame, testa casos limite e pratica sem copiar."]
+    ],
+    howto: [
+      "Segue as lições por ordem e testa os exemplos no interpretador python3.",
+      "Aponta nas notas erros típicos como range exclusivo, input() em str e cópias de listas.",
+      'No fim, abre "Treino de exame" e resolve sem consultar a dica.',
+      "Pratica num editor (VS Code / PyCharm) escrevendo scripts completos."
+    ],
+    lessons: pythonLessons,
+    checklist: pythonChecklist,
+    flashcards: pythonFlashcards,
+    stateKey: "javadex-python-state",
+    flashKey: "javadex-python-flash",
+    notesKey: "javadex-python-notes",
+    defaultView: "dashboard"
+  },
+  c: {
+    id: "c",
+    name: "C",
+    codeLang: "C",
+    subtitle: "Guia de estudo de C",
+    sideTitle: "Percurso C",
+    searchPlaceholder: "Pesquisar C: ponteiros, malloc, structs...",
+    emptySearch: 'Nada encontrado. Experimenta "ponteiros", "malloc", "structs" ou "scanf".',
+    kicker: "Estudo prático de C",
+    heroTitle: "O essencial para aprender C",
+    heroDesc: "Guia focado no que realmente importa em C: compilação com gcc, arrays e strings terminadas em '\\0', ponteiros, memória dinâmica, structs, ficheiros e treino de exame.",
+    examLessonId: "c-exame",
+    codeSectionTitle: "Exemplo em C",
+    phases: [
+      ["01", "Base e compilação", "Começa por gcc -Wall, tipos, printf/scanf, ciclos e funções."],
+      ["02", "Arrays e strings", "Domina passagem de tamanho, '\\0' e funções de <string.h>."],
+      ["03", "Ponteiros e memória", "Percebe &, *, malloc/free, structs e o operador seta (->)."],
+      ["04", "Exame", "Treina ficheiros, elimina Segmentation Faults e simula em papel."]
+    ],
+    howto: [
+      "Compila sempre localmente com gcc -Wall -Wextra -std=c11 para apanhar avisos.",
+      "Regista nas notas regras críticas como & no scanf, '\\0' e pares malloc/free.",
+      'No fim, abre "Treino de exame" e desenha os ponteiros em papel.',
+      "Executa testes com casos limite (n=0, NULL, strings vazias)."
+    ],
+    lessons: cLessons,
+    checklist: cChecklist,
+    flashcards: cFlashcards,
+    stateKey: "javadex-c-state",
+    flashKey: "javadex-c-flash",
+    notesKey: "javadex-c-notes",
+    defaultView: "dashboard"
+  }
+};
+
+let currentLang = "java";
+let state = {};
+let flashIndex = 0;
+let notesSaveTimer = null;
+
+function currentConfig() {
+  return languages[currentLang] || languages.java;
+}
+
+function loadLanguageState(lang) {
+  const cfg = languages[lang] || languages.java;
+  const raw = JSON.parse(localStorage.getItem(cfg.stateKey) || "{}");
+  state = {
+    done: Array.isArray(raw.done) ? raw.done : [],
+    checks: raw.checks && typeof raw.checks === "object" ? raw.checks : {},
+    current: raw.current || cfg.defaultView
+  };
+  flashIndex = Number(localStorage.getItem(cfg.flashKey) || "0");
+  if (!Number.isFinite(flashIndex) || flashIndex < 0) flashIndex = 0;
+  const notesEl = document.getElementById("notes");
+  if (notesEl) notesEl.value = localStorage.getItem(cfg.notesKey) || "";
+}
+
+function syncLanguageChrome() {
+  const cfg = currentConfig();
+  document.documentElement.dataset.lang = cfg.id;
+  document.title = `JavaDex — ${cfg.subtitle}`;
+  const sub = document.getElementById("brandSub");
+  if (sub) sub.textContent = cfg.subtitle;
+  const searchEl = document.getElementById("search");
+  if (searchEl) searchEl.placeholder = cfg.searchPlaceholder;
+  const sidebarEl = document.getElementById("sidebar");
+  if (sidebarEl) sidebarEl.setAttribute("aria-label", `Navegação do ${cfg.sideTitle}`);
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    const isActive = btn.dataset.lang === cfg.id;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+function setLanguage(lang) {
+  if (!languages[lang]) return;
+  currentLang = lang;
+  const searchEl = document.getElementById("search");
+  if (searchEl) searchEl.value = "";
+  loadLanguageState(lang);
+  syncLanguageChrome();
+  renderChecklist();
+  renderFlash();
+  updateProgress();
+  renderSidebar("");
+  const cfg = currentConfig();
+  if (state.current && state.current !== "dashboard" && cfg.lessons.some(l => l.id === state.current)) {
+    openLesson(state.current);
+  } else {
+    showDashboard();
+  }
+}
 
 function save() {
-  localStorage.setItem("javadex-state", JSON.stringify(state));
+  const cfg = currentConfig();
+  localStorage.setItem(cfg.stateKey, JSON.stringify(state));
   updateProgress();
 }
 
@@ -1468,26 +3991,179 @@ function escapeHtml(text) {
     .replaceAll(">", "&gt;");
 }
 
-function renderSidebar(filter = "") {
-  const sidebar = document.getElementById("sidebar");
-  const modules = [...new Set(lessons.map(l => l.module))];
-  const f = filter.trim().toLowerCase();
-  let html = `<div class="side-title">Percurso Java</div>
-    <button class="nav-item ${state.current === "dashboard" ? "active" : ""}" onclick="showDashboard()">Visão geral <small>início</small></button>`;
+function moduleIcon(mod) {
+  const icons = {
+    "Começar bem": `<path d="M12 2L4 7l8 5 8-5-8-5z"/><path d="M4 12l8 5 8-5"/><path d="M4 17l8 5 8-5"/>`,
+    "Fundamentos": `<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/>`,
+    "Dados": `<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>`,
+    "POO": `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>`,
+    "Estruturas": `<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>`,
+    "Memória": `<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>`,
+    "Robustez": `<path d="M12 3l7 4v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.7-3.8"/>`,
+    "Java moderno": `<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>`,
+    "Python moderno": `<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>`,
+    "Qualidade": `<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M9 11l1.5 1.5L13.5 9.5"/>`,
+    "Preparação": `<path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8L12 16.2 6.7 19l1-5.8-4.2-4.1 5.9-.8L12 3z"/>`
+  };
+  const path = icons[mod] || `<circle cx="12" cy="12" r="8"/>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+}
 
-  for (const mod of modules) {
-    const items = lessons.filter(l => l.module === mod && matches(l, f));
-    if (!items.length) continue;
-    html += `<div class="side-title">${mod}</div>`;
-    for (const lesson of items) {
-      html += `<button class="nav-item ${state.current === lesson.id ? "active" : ""} ${state.done.includes(lesson.id) ? "done" : ""}" onclick="openLesson('${lesson.id}')">
-        <span>${lesson.title}</span><small>${lesson.minutes}m</small>
-      </button>`;
+function highlightCode(code, lang = currentLang) {
+  const profiles = {
+    java: {
+      keywords: new Set([
+        "public","private","protected","class","interface","abstract","extends","implements",
+        "static","final","void","return","if","else","switch","case","default","for","while",
+        "do","break","continue","new","this","super","try","catch","finally","throw","throws",
+        "import","package","record","true","false","null","var","instanceof","enum"
+      ]),
+      types: new Set([
+        "int","double","float","long","short","byte","boolean","char",
+        "String","StringBuilder","System","Math","List","ArrayList","Set","HashSet",
+        "Map","HashMap","Optional","Files","Path","IOException","IllegalArgumentException",
+        "NullPointerException","Comparator","Integer","Double","Boolean","Object","Collectors"
+      ]),
+      tokenRe: /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?[fFdDlL]?\b|\b[A-Za-z_]\w*\b)/g
+    },
+    python: {
+      keywords: new Set([
+        "def","class","return","if","elif","else","for","while","in","not","and","or","is",
+        "import","from","as","try","except","finally","raise","with","pass","break","continue",
+        "lambda","yield","True","False","None","global","nonlocal","assert","del"
+      ]),
+      types: new Set([
+        "int","float","str","bool","list","dict","set","tuple","print","len","range","input",
+        "open","sum","min","max","sorted","enumerate","zip","map","filter","type","isinstance",
+        "ValueError","TypeError","KeyError","ZeroDivisionError","FileNotFoundError","self"
+      ]),
+      tokenRe: /(#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|@[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g
+    },
+    c: {
+      keywords: new Set([
+        "if","else","switch","case","default","for","while","do","break","continue","return",
+        "struct","typedef","enum","union","const","static","extern","sizeof","void","NULL",
+        "true","false","auto","register","volatile","goto"
+      ]),
+      types: new Set([
+        "int","float","double","char","long","short","unsigned","signed","size_t","bool","FILE",
+        "printf","scanf","fgets","fprintf","fscanf","fopen","fclose","perror",
+        "malloc","calloc","realloc","free","strlen","strcpy","strncpy","strcmp"
+      ]),
+      tokenRe: /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|^\s*#[A-Za-z_]\w*(?:[ \t]*<[^>]+>)?|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b0x[0-9a-fA-F]+\b|\b\d+(?:\.\d+)?[fFuUlL]*\b|\b[A-Za-z_]\w*\b)/gm
     }
+  };
+
+  const p = profiles[lang] || profiles.java;
+  const tokenRe = new RegExp(p.tokenRe.source, p.tokenRe.flags);
+
+  let html = "";
+  let last = 0;
+  let m;
+  while ((m = tokenRe.exec(code)) !== null) {
+    if (m.index > last) {
+      html += escapeHtml(code.slice(last, m.index));
+    }
+    const tok = m[0];
+    let cls = "";
+    if (lang === "python" && tok.startsWith("#")) cls = "tok-com";
+    else if (lang === "c" && /^\s*#/.test(tok)) cls = "tok-ann";
+    else if (tok.startsWith("//") || tok.startsWith("/*")) cls = "tok-com";
+    else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith('f"') || tok.startsWith("f'")) cls = "tok-str";
+    else if (tok.startsWith("@")) cls = "tok-ann";
+    else if (/^\d/.test(tok)) cls = "tok-num";
+    else if (p.keywords.has(tok)) cls = "tok-kw";
+    else if (p.types.has(tok)) cls = "tok-type";
+
+    if (cls) {
+      if (tok.includes("\n")) {
+        html += tok.split("\n").map(part => `<span class="${cls}">${escapeHtml(part)}</span>`).join("\n");
+      } else {
+        html += `<span class="${cls}">${escapeHtml(tok)}</span>`;
+      }
+    } else {
+      html += escapeHtml(tok);
+    }
+    last = tokenRe.lastIndex;
+  }
+  if (last < code.length) {
+    html += escapeHtml(code.slice(last));
   }
 
-  if (!lessons.some(l => matches(l, f))) {
-    html += `<div class="empty">Nada encontrado. Experimenta "String", "Map", "POO" ou "exceções".</div>`;
+  return html.split("\n").map((line, idx) =>
+    `<span class="code-line"><span class="ln" aria-hidden="true">${idx + 1}</span><span class="cl">${line}</span></span>`
+  ).join("");
+}
+
+function highlightJava(code) {
+  return highlightCode(code, "java");
+}
+
+function closeSidebar() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarBackdrop").classList.remove("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const isOpen = sidebar.classList.toggle("open");
+  document.getElementById("sidebarBackdrop").classList.toggle("open", isOpen);
+  document.getElementById("menuBtn").setAttribute("aria-expanded", String(isOpen));
+}
+
+function openModule(mod) {
+  const list = currentConfig().lessons;
+  const group = list.filter(l => l.module === mod);
+  const target = group.find(l => !state.done.includes(l.id)) || group[0];
+  if (target) openLesson(target.id);
+}
+
+function renderSidebar(filter = "") {
+  const cfg = currentConfig();
+  const list = cfg.lessons;
+  const sidebar = document.getElementById("sidebar");
+  const modules = [...new Set(list.map(l => l.module))];
+  const f = filter.trim().toLowerCase();
+  const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const dashSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`;
+  const closeSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
+
+  let html = `<div class="side-head">
+      <div class="side-title">${cfg.sideTitle}</div>
+      <button type="button" class="sidebar-close" onclick="closeSidebar()" aria-label="Fechar menu">${closeSvg}</button>
+    </div>
+    <button type="button" class="nav-item ${state.current === "dashboard" ? "active" : ""}" onclick="showDashboard()">
+      <span class="nav-item-main">${dashSvg}<span class="nav-item-title">Visão geral</span></span>
+      <span class="nav-item-meta"><small>início</small></span>
+    </button>`;
+
+  for (const mod of modules) {
+    const allInMod = list.filter(l => l.module === mod);
+    const items = allInMod.filter(l => matches(l, f));
+    if (!items.length) continue;
+    const modDone = allInMod.filter(l => state.done.includes(l.id)).length;
+    const modPct = Math.round((modDone / allInMod.length) * 100);
+    html += `<div class="side-group">
+      <div class="side-group-head">
+        <span class="side-group-label">${moduleIcon(mod)}<span>${mod}</span></span>
+        <span class="side-group-pct ${modPct === 100 ? "complete" : ""}">${modPct}%</span>
+      </div>`;
+    for (const lesson of items) {
+      const isDone = state.done.includes(lesson.id);
+      html += `<button type="button" class="nav-item ${state.current === lesson.id ? "active" : ""} ${isDone ? "done" : ""}" onclick="openLesson('${lesson.id}')">
+        <span class="nav-item-main"><span class="nav-item-title">${lesson.title}</span></span>
+        <span class="nav-item-meta">
+          <small>${lesson.minutes}m</small>
+          ${isDone ? `<span class="done-badge" title="Concluída">${checkSvg}</span>` : ""}
+        </span>
+      </button>`;
+    }
+    html += `</div>`;
+  }
+
+  if (!list.some(l => matches(l, f))) {
+    html += `<div class="empty">${cfg.emptySearch}</div>`;
   }
   sidebar.innerHTML = html;
 }
@@ -1499,42 +4175,56 @@ function matches(lesson, f) {
 }
 
 function showDashboard() {
+  const cfg = currentConfig();
+  const list = cfg.lessons;
   state.current = "dashboard";
   save();
   renderSidebar(document.getElementById("search").value);
-  const total = lessons.length;
+  closeSidebar();
+  const total = list.length;
   const done = state.done.length;
-  const phases = [
-    ["1", "Base da linguagem", "Começa por sintaxe, tipos, condições, ciclos e métodos."],
-    ["2", "Dados e algoritmos", "Treina arrays, Strings, percursos, pesquisas e acumuladores."],
-    ["3", "POO a sério", "Consolida classes, objetos, encapsulamento, herança e interfaces."],
-    ["4", "Exame", "Resolve exercícios completos, revê erros e treina no papel."]
-  ].map(p => `<article class="phase-card">
-    <small>Fase ${p[0]}</small>
+  const phases = cfg.phases.map(p => `<article class="phase-card">
+    <span class="phase-num">Fase ${p[0]}</span>
     <strong>${p[1]}</strong>
     <p>${p[2]}</p>
   </article>`).join("");
-  const byModule = [...new Set(lessons.map(l => l.module))].map(module => {
-    const group = lessons.filter(l => l.module === module);
+
+  const byModule = [...new Set(list.map(l => l.module))].map(module => {
+    const group = list.filter(l => l.module === module);
     const completed = group.filter(l => state.done.includes(l.id)).length;
     const pct = Math.round((completed / group.length) * 100);
-    return `<article class="module-card">
-      <strong>${module}</strong>
-      <span>${completed}/${group.length} lições concluídas</span>
-      <span>${group.map(l => l.title).join(", ")}</span>
+    return `<button type="button" class="module-card" onclick="openModule('${module}')">
+      <div class="module-card-top">
+        <span class="module-card-title">${moduleIcon(module)}<span>${module}</span></span>
+        <span class="module-card-pct">${pct}%</span>
+      </div>
+      <span class="module-card-stat">${completed}/${group.length} lições concluídas</span>
+      <span class="module-card-topics">${group.map(l => l.title).join(", ")}</span>
       <div class="meter"><i style="width:${pct}%"></i></div>
-    </article>`;
+    </button>`;
   }).join("");
+
+  const howtoItems = cfg.howto.map((text, i) =>
+    `<li><span class="howto-step">${i + 1}</span><span>${text}</span></li>`
+  ).join("");
 
   document.getElementById("main").innerHTML = `
     <section class="hero">
-      <div class="kicker">Estudo prático de Java</div>
-      <h1>O essencial para aprender Java</h1>
-      <p>Este site junta teoria direta, exemplos pequenos, armadilhas de exame, exercícios validados no browser, quizzes e uma checklist. A ideia é estudares quase tudo aqui e depois praticares em IDE.</p>
-      <div class="hero-actions">
-        <button class="btn primary" onclick="openLesson('${firstUnfinished().id}')">Continuar estudo</button>
-        <button class="btn" onclick="openLesson('exame')">Treino de exame</button>
-        <button class="btn" onclick="markAllExam()">Marcar tópicos de exame</button>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span>${cfg.kicker}</div>
+          <h1>${cfg.heroTitle}</h1>
+          <p>${cfg.heroDesc}</p>
+          <div class="hero-actions">
+            <button type="button" class="btn good" onclick="openLesson('${firstUnfinished().id}')">Continuar estudo</button>
+            <button type="button" class="btn primary" onclick="openLesson('${cfg.examLessonId}')">Treino de exame</button>
+            <button type="button" class="btn ghost" onclick="markAllExam()">Marcar tópicos de exame</button>
+          </div>
+        </div>
+        <div class="hero-emblem" aria-hidden="true">
+          <svg class="hero-logo" viewBox="0 0 120 120"><use href="#javadex-emblem"/></svg>
+          <span class="hero-wordmark">JavaDex</span>
+        </div>
       </div>
     </section>
     <section class="section">
@@ -1547,50 +4237,49 @@ function showDashboard() {
     </section>
     <section class="section">
       <h2>Como usar este site</h2>
-      <div class="text-block">
-        <ol>
-          <li>Faz as lições pela ordem. Se já souberes um tópico, faz o quiz e o exercício.</li>
-          <li>Quando errares, escreve uma nota curta: regra, exemplo e erro que cometeste.</li>
-          <li>No fim, abre "Treino de exame" e resolve sem copiar.</li>
-          <li>Na IDE, cria um ficheiro pequeno por tópico e compila mesmo.</li>
-        </ol>
-        <p><strong>Progresso atual:</strong> ${done}/${total} lições concluídas.</p>
+      <ol class="howto-list">${howtoItems}</ol>
+      <div class="progress-summary">
+        <span><strong>Progresso atual (${cfg.name}):</strong> ${done}/${total} lições concluídas.</span>
+        <span class="card-counter">${Math.round((done / total) * 100)}%</span>
       </div>
     </section>`;
 }
 
 function firstUnfinished() {
-  return lessons.find(l => !state.done.includes(l.id)) || lessons[lessons.length - 1];
+  const list = currentConfig().lessons;
+  return list.find(l => !state.done.includes(l.id)) || list[list.length - 1];
 }
 
 function openLesson(id) {
-  const lesson = lessons.find(l => l.id === id);
+  const list = currentConfig().lessons;
+  const lesson = list.find(l => l.id === id);
   if (!lesson) return;
   state.current = id;
   save();
   renderSidebar(document.getElementById("search").value);
-  document.getElementById("sidebar").classList.remove("open");
-  const index = lessons.findIndex(l => l.id === id);
-  const prev = lessons[index - 1];
-  const next = lessons[index + 1];
+  closeSidebar();
+  const index = list.findIndex(l => l.id === id);
+  const prev = list[index - 1];
+  const next = list[index + 1];
 
   document.getElementById("main").innerHTML = `
     <article class="lesson-card">
       <div class="lesson-meta">
+        <span class="tag">${currentConfig().name}</span>
         <span class="tag">${lesson.module}</span>
         <span class="tag">${lesson.level}</span>
         <span class="tag">${lesson.minutes} min</span>
         ${lesson.exam ? `<span class="tag exam">sai muito em exame</span>` : `<span class="tag">extra útil</span>`}
       </div>
       <h1>${lesson.title}</h1>
-      <p style="color:var(--muted); margin-top:10px">${lesson.summary}</p>
+      <p class="lesson-summary">${lesson.summary}</p>
       ${renderLessonPlan(lesson)}
-      <div class="lesson-body" style="margin-top:22px">${renderLessonSections(lesson)}</div>
+      <div class="lesson-body">${renderLessonSections(lesson)}</div>
       ${renderQuiz(lesson)}
       <div class="lesson-nav">
-        <button class="btn" ${prev ? `onclick="openLesson('${prev.id}')"` : "disabled"}>Anterior</button>
-        <button class="btn good" onclick="completeLesson('${lesson.id}')">${state.done.includes(lesson.id) ? "Concluída" : "Marcar como concluída"}</button>
-        <button class="btn primary" ${next ? `onclick="openLesson('${next.id}')"` : `onclick="showDashboard()"`}>${next ? "Seguinte" : "Voltar ao início"}</button>
+        <button type="button" class="btn ghost" ${prev ? `onclick="openLesson('${prev.id}')"` : "disabled"}>Anterior</button>
+        <button type="button" class="btn good" onclick="completeLesson('${lesson.id}')">${state.done.includes(lesson.id) ? "Concluída" : "Marcar como concluída"}</button>
+        <button type="button" class="btn primary" ${next ? `onclick="openLesson('${next.id}')"` : `onclick="showDashboard()"`}>${next ? "Seguinte" : "Voltar ao início"}</button>
       </div>
     </article>`;
   window.scrollTo({top: 0, behavior: "smooth"});
@@ -1606,7 +4295,7 @@ function renderLessonPlan(lesson) {
   ];
   return `<div class="lesson-intro">
     <strong>Como estudar esta lição</strong>
-    <ul class="lesson-map">${items.map(item => `<li>${item}</li>`).join("")}</ul>
+    <ul class="lesson-map">${items.map((item, i) => `<li><span class="lesson-map-idx">0${i + 1}</span><span>${item}</span></li>`).join("")}</ul>
   </div>`;
 }
 
@@ -1627,10 +4316,11 @@ function renderLessonSections(lesson) {
 }
 
 function sectionMeta(type) {
+  const cfg = currentConfig();
   const labels = {
     text: ["Teoria essencial", "Percebe a regra antes de decorar o código."],
     callout: ["Atenção para exame", "Dica, armadilha ou regra que costuma fazer perder pontos."],
-    code: ["Exemplo em Java", "Lê linha a linha e tenta alterar valores."],
+    code: [cfg.codeSectionTitle, "Lê linha a linha e tenta alterar valores."],
     table: ["Resumo organizado", "Compara conceitos e guarda as diferenças principais."],
     exercise: ["Prática guiada", "Escreve, verifica, corrige e depois tenta de novo sem ajuda."]
   };
@@ -1639,36 +4329,70 @@ function sectionMeta(type) {
 }
 
 function renderBlock(block) {
+  const cfg = currentConfig();
   if (block.type === "text") return `<div class="text-block">${block.html}</div>`;
-  if (block.type === "callout") return `<div class="callout ${block.tone || ""}">${block.html}</div>`;
+  if (block.type === "callout") {
+    const tone = block.tone || "";
+    const iconPath = tone === "good"
+      ? `<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>`
+      : tone === "warn"
+      ? `<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>`
+      : `<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>`;
+    return `<div class="callout ${tone}">
+      <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPath}</svg>
+      <div>${block.html}</div>
+    </div>`;
+  }
   if (block.type === "table") {
-    return `<table class="compare"><tbody>${block.rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>`;
+    return `<div class="table-wrap"><table class="compare"><tbody>${block.rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>`;
   }
   if (block.type === "code") {
     return `<div class="codebox">
-      <div class="code-head"><span>${block.title}</span><button onclick="copyCode(this)">copiar</button></div>
-      <pre>${escapeHtml(block.code)}</pre>
+      <div class="code-head">
+        <div class="code-head-left">
+          <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-title">${escapeHtml(block.title)}</span>
+          <span class="code-lang">${cfg.codeLang}</span>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar</span>
+        </button>
+      </div>
+      <div class="code-scroll"><pre class="code-pre">${highlightCode(block.code, cfg.id)}</pre></div>
     </div>`;
   }
   if (block.type === "exercise") {
     return `<section class="exercise-card">
       <h3>Exercício prático</h3>
       <p>${block.prompt}</p>
-      <textarea id="${block.id}" spellcheck="false">${escapeHtml(block.starter)}</textarea>
+      <textarea id="${block.id}" spellcheck="false" onkeydown="handleTabKey(event)">${escapeHtml(block.starter)}</textarea>
+      <span class="editor-hint">Dica de edição: usa a tecla Tab para indentar com 4 espaços.</span>
       <div class="exercise-actions">
-        <button class="btn good" onclick="checkExercise('${block.id}')">Verificar</button>
-        <button class="btn" onclick="showHint('${block.id}')">Dica</button>
-        <button class="btn" onclick="resetExercise('${block.id}')">Repor</button>
+        <button type="button" class="btn good" onclick="checkExercise('${block.id}')">Verificar</button>
+        <button type="button" class="btn ghost" onclick="showHint('${block.id}')">Dica</button>
+        <button type="button" class="btn ghost" onclick="resetExercise('${block.id}')">Repor</button>
       </div>
-      <div class="result" id="${block.id}-result"></div>
+      <div class="result" id="${block.id}-result" role="status"></div>
     </section>`;
   }
   return "";
 }
 
+function handleTabKey(e) {
+  if (e.key !== "Tab") return;
+  e.preventDefault();
+  const ta = e.target;
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  ta.value = ta.value.slice(0, start) + "    " + ta.value.slice(end);
+  ta.selectionStart = ta.selectionEnd = start + 4;
+}
+
 function renderQuiz(lesson) {
   const q = lesson.quiz;
-  return `<section class="lesson-section" style="margin-top:14px">
+  const letters = ["A", "B", "C", "D"];
+  return `<section class="lesson-section" style="margin-top:16px">
     <div class="lesson-section-head">
       <span class="lesson-section-num">Q</span>
       <div>
@@ -1681,16 +4405,20 @@ function renderQuiz(lesson) {
         <h3>Pergunta de revisão</h3>
         <p>${q.q}</p>
         <div class="quiz-options">
-          ${q.options.map((opt, i) => `<button class="option" onclick="answerQuiz('${lesson.id}', ${i})">${opt}</button>`).join("")}
+          ${q.options.map((opt, i) => `<button type="button" class="option" onclick="answerQuiz('${lesson.id}', ${i})">
+            <span class="opt-letter">${letters[i] || i + 1})</span>
+            <span class="opt-text">${opt}</span>
+            <span class="opt-state" aria-hidden="true"></span>
+          </button>`).join("")}
         </div>
-        <div class="feedback" id="quiz-${lesson.id}"></div>
+        <div class="feedback" id="quiz-${lesson.id}" role="status"></div>
       </section>
     </div>
   </section>`;
 }
 
 function findExercise(id) {
-  for (const lesson of lessons) {
+  for (const lesson of currentConfig().lessons) {
     const found = lesson.body.find(b => b.type === "exercise" && b.id === id);
     if (found) return found;
   }
@@ -1704,10 +4432,12 @@ function checkExercise(id) {
   const missing = ex.checks.filter(c => !(new RegExp(c.re, "is").test(code)));
   if (missing.length) {
     result.className = "result show no";
-    result.innerHTML = `<strong>Ainda falta:</strong><ul>${missing.map(m => `<li>${m.msg}</li>`).join("")}</ul>`;
+    result.innerHTML = `<svg class="result-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <div class="result-body"><strong>Ainda falta:</strong><ul>${missing.map(m => `<li>${m.msg}</li>`).join("")}</ul></div>`;
   } else {
     result.className = "result show ok";
-    result.innerHTML = "Boa. A solução cumpre os requisitos principais. Agora tenta compilar numa IDE e testar com mais casos.";
+    result.innerHTML = `<svg class="result-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+      <div class="result-body">Boa. A solução cumpre os requisitos principais. Agora tenta executar localmente e testar com mais casos.</div>`;
   }
 }
 
@@ -1716,7 +4446,8 @@ function showHint(id) {
   const result = document.getElementById(id + "-result");
   result.className = "result show hint";
   result.removeAttribute("style");
-  result.textContent = ex.hint;
+  result.innerHTML = `<svg class="result-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <div class="result-body">${escapeHtml(ex.hint)}</div>`;
 }
 
 function resetExercise(id) {
@@ -1729,12 +4460,20 @@ function resetExercise(id) {
 }
 
 function answerQuiz(lessonId, selected) {
-  const lesson = lessons.find(l => l.id === lessonId);
+  const lesson = currentConfig().lessons.find(l => l.id === lessonId);
   const buttons = document.querySelectorAll(".quiz-options .option");
   buttons.forEach((btn, i) => {
     btn.classList.remove("correct", "wrong");
-    if (i === lesson.quiz.answer) btn.classList.add("correct");
-    if (i === selected && selected !== lesson.quiz.answer) btn.classList.add("wrong");
+    const badge = btn.querySelector(".opt-state");
+    if (badge) badge.textContent = "";
+    if (i === lesson.quiz.answer) {
+      btn.classList.add("correct");
+      if (badge) badge.textContent = "✓ Correta";
+    }
+    if (i === selected && selected !== lesson.quiz.answer) {
+      btn.classList.add("wrong");
+      if (badge) badge.textContent = "✕ Incorreta";
+    }
   });
   const ok = selected === lesson.quiz.answer;
   document.getElementById("quiz-" + lessonId).innerHTML = `<strong>${ok ? "Certo." : "Quase."}</strong> ${lesson.quiz.explain}`;
@@ -1749,30 +4488,87 @@ function completeLesson(id) {
 }
 
 function copyCode(btn) {
-  const text = btn.closest(".codebox").querySelector("pre").textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    const old = btn.textContent;
-    btn.textContent = "copiado";
-    setTimeout(() => btn.textContent = old, 1100);
-  });
+  const box = btn.closest(".codebox");
+  const lines = box.querySelectorAll(".cl");
+  const text = lines.length
+    ? Array.from(lines, el => el.textContent).join("\n")
+    : box.querySelector("pre").textContent;
+  const markCopied = () => {
+    btn.classList.add("copied");
+    const label = btn.querySelector("span");
+    const old = label ? label.textContent : btn.textContent;
+    if (label) label.textContent = "Copiado";
+    else btn.textContent = "Copiado";
+    setTimeout(() => {
+      btn.classList.remove("copied");
+      if (label) label.textContent = old;
+      else btn.textContent = old;
+    }, 1200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      markCopied();
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    markCopied();
+  }
+}
+
+function updateChecklistCount() {
+  const list = currentConfig().checklist;
+  const count = list.reduce((acc, _, i) => acc + (state.checks[i] ? 1 : 0), 0);
+  const el = document.getElementById("checklistCount");
+  if (el) el.textContent = `${count}/${list.length}`;
 }
 
 function renderChecklist() {
-  document.getElementById("examChecklist").innerHTML = checklist.map((item, i) => `
-    <li><input type="checkbox" ${state.checks[i] ? "checked" : ""} onchange="toggleCheck(${i}, this.checked)"><span>${item}</span></li>
+  const list = currentConfig().checklist;
+  document.getElementById("examChecklist").innerHTML = list.map((item, i) => `
+    <li class="${state.checks[i] ? "checked" : ""}">
+      <label class="check-row">
+        <input type="checkbox" class="check-box" ${state.checks[i] ? "checked" : ""} onchange="toggleCheck(${i}, this.checked)">
+        <span class="check-text">${item}</span>
+      </label>
+    </li>
   `).join("");
+  updateChecklistCount();
 }
 
 function toggleCheck(i, checked) {
   state.checks[i] = checked;
   save();
+  const rows = document.querySelectorAll("#examChecklist li");
+  if (rows[i]) rows[i].classList.toggle("checked", checked);
+  updateChecklistCount();
 }
 
 function renderFlash() {
-  const card = flashcards[flashIndex % flashcards.length];
-  document.getElementById("flashcard").classList.remove("reveal");
-  document.getElementById("flashcard").innerHTML = `<strong>${card[0]}</strong><div class="flash-answer">${card[1]}</div>`;
-  localStorage.setItem("javadex-flash", flashIndex);
+  const cfg = currentConfig();
+  const cards = cfg.flashcards;
+  const idx = flashIndex % cards.length;
+  const card = cards[idx];
+  const el = document.getElementById("flashcard");
+  el.classList.remove("reveal");
+  el.innerHTML = `<strong class="flash-q">${card[0]}</strong><span class="flash-tap">Clica para revelar a resposta</span><div class="flash-answer">${card[1]}</div>`;
+  const counter = document.getElementById("flashCount");
+  if (counter) counter.textContent = `${idx + 1}/${cards.length}`;
+  localStorage.setItem(cfg.flashKey, flashIndex);
 }
 
 function revealFlash() {
@@ -1780,18 +4576,26 @@ function revealFlash() {
 }
 
 function nextFlash() {
-  flashIndex = (flashIndex + 1) % flashcards.length;
+  const cards = currentConfig().flashcards;
+  flashIndex = (flashIndex + 1) % cards.length;
   renderFlash();
 }
 
 function updateProgress() {
-  const pct = Math.round((state.done.length / lessons.length) * 100);
-  document.getElementById("progressChip").textContent = `${pct}% concluído`;
+  const list = currentConfig().lessons;
+  const pct = Math.round((state.done.length / list.length) * 100);
+  document.getElementById("progressChip").innerHTML = `<span class="progress-mini"><i style="width:${pct}%"></i></span><span>${pct}% concluído</span>`;
 }
 
 function updateThemeButton() {
   const isDark = document.documentElement.dataset.theme === "dark";
-  document.getElementById("themeBtn").textContent = isDark ? "Modo claro" : "Modo escuro";
+  const sunSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+  const moonSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  const label = isDark ? "Modo claro" : "Modo escuro";
+  const btn = document.getElementById("themeBtn");
+  btn.setAttribute("aria-label", label);
+  btn.setAttribute("title", label);
+  btn.innerHTML = `${isDark ? sunSvg : moonSvg}<span class="btn-label">${label}</span>`;
 }
 
 function toggleTheme() {
@@ -1802,9 +4606,10 @@ function toggleTheme() {
 }
 
 function resetProgress() {
-  if (!confirm("Queres mesmo limpar progresso, checklist e notas?")) return;
+  const cfg = currentConfig();
+  if (!confirm(`Queres mesmo limpar progresso, checklist e notas de ${cfg.name}?`)) return;
   state = {done: [], checks: {}, current: "dashboard"};
-  localStorage.removeItem("javadex-notes");
+  localStorage.removeItem(cfg.notesKey);
   document.getElementById("notes").value = "";
   save();
   renderChecklist();
@@ -1812,7 +4617,7 @@ function resetProgress() {
 }
 
 function markAllExam() {
-  lessons.filter(l => l.exam).forEach(l => {
+  currentConfig().lessons.filter(l => l.exam).forEach(l => {
     if (!state.done.includes(l.id)) state.done.push(l.id);
   });
   save();
@@ -1824,24 +4629,40 @@ document.getElementById("search").addEventListener("input", e => {
 });
 
 document.getElementById("menuBtn").addEventListener("click", () => {
-  document.getElementById("sidebar").classList.toggle("open");
+  toggleSidebar();
 });
 
-document.getElementById("notes").value = localStorage.getItem("javadex-notes") || "";
+document.getElementById("sidebarBackdrop").addEventListener("click", () => {
+  closeSidebar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeSidebar();
+    return;
+  }
+  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+    const editable = document.activeElement && document.activeElement.isContentEditable;
+    if (tag === "input" || tag === "textarea" || tag === "select" || editable) return;
+    e.preventDefault();
+    const searchEl = document.getElementById("search");
+    if (searchEl) searchEl.focus();
+  }
+});
+
 document.getElementById("notes").addEventListener("input", e => {
-  localStorage.setItem("javadex-notes", e.target.value);
+  localStorage.setItem(currentConfig().notesKey, e.target.value);
+  const indicator = document.getElementById("notesSaved");
+  if (indicator) {
+    indicator.classList.add("visible");
+    clearTimeout(notesSaveTimer);
+    notesSaveTimer = setTimeout(() => indicator.classList.remove("visible"), 1400);
+  }
 });
 
-renderChecklist();
-renderFlash();
-updateProgress();
 updateThemeButton();
-renderSidebar();
-if (state.current && state.current !== "dashboard" && lessons.some(l => l.id === state.current)) {
-  openLesson(state.current);
-} else {
-  showDashboard();
-}
+setLanguage("java");
 </script>
 </body>
 </html>
